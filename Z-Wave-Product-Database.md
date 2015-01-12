@@ -2,6 +2,8 @@ This page describes the XML product database used within HABmin for defining the
 
 It is worth understanding that the database is not required for the binding to work with a particular device. The database allows the system to identify a device, and to provide configuration information about a device. Additionally, it allows modification of functionality that in an ideal world would be automatically provided by the device, but many devices have bugs or quirks that we need to work around.
 
+You are encouraged to add your devices to the database and submit a pull request. If you are not comfortable submitting a PR, then please generate the XML files and raise an issue, pasting the XML into the issue.
+
 Within Eclipse, the database is shown in the zwave binding in the Project Explorer under a folder called _database_ (see the image below). Within here, there is the _products.xml_ file, which is the master device file, and a number of directories that contain the specific configuration for devices.
 
 ![ZWave Product Database](https://raw.github.com/wiki/cdjackson/HABmin/habmin_zwave_database_eclipse.png)
