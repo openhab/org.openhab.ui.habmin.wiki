@@ -1,4 +1,6 @@
-This page (briefly) describes the XML product database used within HABmin for defining the Z-Wave devices. The database itself is not part of HABmin, but is linked into the Z-Wave binding. Modifications therefore need to be made to the database, and the binding recompiled.
+This page describes the XML product database used within HABmin for defining the Z-Wave devices. The database itself is not part of HABmin, but is linked into the Z-Wave binding to ensure that it is version controlled - errors in the database can cause problems with the device or binding operation. Modifications therefore need to be made to the database, and the binding recompiled.
+
+It is worth understanding that the database is not required for the binding to work with a particular device. The database allows the system to identify a device, and to provide configuration information about a device. Additionally, it allows modification of functionality that in an ideal world would be automatically provided by the device, but many devices have bugs or quirks that we need to work around.
 
 Within Eclipse, the database is shown in the zwave binding in the Project Explorer under a folder called _database_ (see the image below). Within here, there is the _products.xml_ file, which is the master device file, and a number of directories that contain the specific configuration for devices.
 
@@ -61,7 +63,6 @@ Individual _device_ files are required for each device. These are linked from th
 The _device_ file consists of a few sections.
 * General information
 * Command classes supported
-* Endpoint information
 * Configuration parameters
 * Association configuration
 
@@ -74,7 +75,7 @@ The _device_ file consists of a few sections.
 ```
 
 ### Command Classes
-This section lists all the command classes supported by the device.
+This section lists all the command classes supported by the device. This is mostly for information, and if you're unsure, it does not hurt to leave classes out of the file (or even to add classes into the file). Where this information is required is where we need to add command class options to modify the way the binding interacts with a device.
 
 ```
 	<CommandClasses>
@@ -90,26 +91,28 @@ This section lists all the command classes supported by the device.
 	</CommandClasses>
 ```
 
-### Endpoints
-**NOTE:** This is a new addition. It's not currently supported in the existing database - comments appreciated.
+The database allows for device specific modifications to the way command classes work. This allows us to work around bugs in devices that would otherwise cause the binding to timeout requests, or request information that the device will not correctly support. While we don't want to remove classes or requests from a device when it really is supported, timed out requests also slow down the binding (for up to 15 seconds) and need to be avoided.
 
-The Endpoints section is intended to list all the endpoints supported by the device. It needs to provide information on the command classes supported by the endpoint and the type of sensor(s) supported.
+* ```<isGetSupported>false</isGetSupported>``` stops the binding requesting updates for this command class (ie GET requests). Some devices will not respond to these requests for some command classes when polled (ie they will only send a notification to an association group following an alarm, or periodic update). This option stops the binding making these requests which will time out. This defaults to ```true```.
+* ```<removeClass>true</removeClass>``` will remove the command class from the device. Some devices may report that they support a command class, but they actually don't. Removing the class stops the binding requesting information that will then fail.
+
+The example below shows where these options are inserted into the database
 
 ```
-	<Endpoints>
-		<Endpoint>
-			<id>1</id>
-			<label lang="en"></label>
-			<Class>                 <!-- Multiple classes can be listed for each endpoint  -->
-				<id></id>           <!-- Required: Sets command class number               -->
-				<parm></parm>       <!-- Optional: Command class setting - eg. sensor type -->
-			</Class>
-		</Endpoint>
-	</Endpoints>
+	<CommandClasses>
+		<Class><id>0x30</id></Class>
+		<Class>
+			<id>0x31</id>
+			<isGetSupported>false</isGetSupported>
+		</Class>
+		<Class>
+			<id>0x84</id>
+			<removeClass>true</removeClass>
+		</Class>
 ```
 
 ### Configuration Parameters
-This provides a list of configuration parameters that the device supports.
+This provides a list of configuration parameters that the device supports. This information is generally provided in the device manual, or in the pepper1 database.
 
 ```
 	<Configuration>
@@ -147,7 +150,7 @@ The <Type> field allows the file to specify how the interface can interpret the 
 * Any other name in the ```<Type>``` field will be treated as a decimal value and must be between the ```<Minimum>``` and ```<Maximum>``` specified values.
 
 ### Association Configuration
-This section lists all the association groups supported by the device.
+This section lists all the association groups supported by the device. This information is generally provided in the device manual, or in the pepper1 database.
 Note the ```<SetToController>true</SetToController>``` tag is intended to tell the system that this should automatically be set to provide reports to the controller.
 
 ```
