@@ -1,6 +1,29 @@
-HABmin provides functions to include and exclude devices from the ZWave network. In the device information page are an Include and Exclude button - pressing either of these buttons will put the controller into include or exclude mode for 30 seconds.
+### Overview
 
+ZWave devices must be included into a network before they can be used. The inclusion process registers the device with the network primary controller, which then allows openHAB to detect the registered nodes, and use them within the system. The network is identified using a HomeID which is provided by the primary controller to the devices upon inclusion.
+If a device is already included in another network, it must first be excluded from that network, or factory reset.
 
-Once the controller is in this mode, you should press the appropriate button on your device to include (or exclude) the device. Note that HABmin will automatically end inclusion/exclusion mode once one device is complete (or after 30 seconds if no devices are found). If you want to include another device, you must repeat the above steps.
+Once included in the network, for a device to be usable, a number of additional steps need to be completed.
+For battery devices, the WAKEUP command class needs to be configured. Battery devices are generally sleeping in order to reduce power consumption, and they only wake periodically to allow configuration. When they wake, they will send a notification to the controller once the WAKEUP configuration is complete. Prior to this, the device needs to be within close range of the controller so that it can communicate directly. It can then send a Node Information Frame (NIF) which when received by the controller will be treated the same as a wakeup. It should be noted that the NIF is not routed within the mesh network, and therefore the device must be in direct range of the controller. The NIF is often sent by pressing a button on a battery device 3 times.
 
-NOTE: currently there is no feedback on this process, so once you press the button to put the device into include/exclude mode, you should not wait for feedback in HABmin. Once complete you can update the node list by clicking on the zwave binding in the binding list and see if your new (or existing) device has been added (or removed).
+Once the WAKEUP class is configured, the WAKEUP_NOTIFICATION can be sent directly to the controller, and this will be routed within the network.
+
+Next, for a device to send status updates to the controller, an association is normally configured. An association will send a message from the device, to the controller, whenever the status changes (eg you switch on a light), or for sensor devices, it may send periodic updates of temperature/light/power/etc to the controller.
+
+### Inclusion and Exclusion
+
+HABmin provides functions to include and exclude devices from the ZWave network. In the ZWave Network Menu is an Include and Exclude option - selecting either of these will put the controller into include or exclude mode for 30 seconds.
+
+Once the controller is in this mode, you should press the appropriate button on your device to include (or exclude) the device. Often there's a button that needs to be pressed three times to enter inclusion/exclusion mode in the device - consult the device manual to see how this is done. Note that HABmin will automatically end inclusion/exclusion mode once one device is complete (or after 30 seconds if no devices are found). If you want to include another device, you must repeat the above steps.
+
+NOTE: currently there is no immediate feedback on this process, so once you select the option to put the device into include/exclude mode, you should not wait for feedback in HABmin. Once complete you can update the node list by clicking on the zwave binding in the binding list and see if your new (or existing) device has been added (or removed). HABmin will periodically update the device list, so new devices will be seen in this list, and excluded devices will be removed.
+
+### Wakeup Configuration
+The WAKEUP command class configuration is done through HABmin. Normally, if you have set the ```masterController``` option to ```true```, then the binding will ensure that this is set correctly when the binding initialises. To perform this manually, you should go into the Wakeup configuration section in the device configuration in HABmin and change the wakeup time. This will ensure the binding sets the time, and the controller ID.
+Note that setting too short a time may adversely affect the battery life of the device. As a rule, a time of 30 to 60 minutes is probably acceptable from a battery life and usability perspective.
+It should also be noted that the wakeup period is not linked to the period at which sensor data is sent - this is normally configured separately via a configuration parameter.
+
+### Associations
+
+Associations are used by ZWave devices to send commands from one device to another, independent of the controller. This could be used to turn on a light when a movement sensor is triggered. Associations are also used to send state updates to the controller when the state of a device changes. For example, if you turn a light on, the device will let the controller know so that the state of the light is shown correctly within openHAB.
+
