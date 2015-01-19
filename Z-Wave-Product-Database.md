@@ -76,43 +76,6 @@ The _device_ file consists of a few sections.
 	<Label lang="en">Universal Dimmer 500W</Label>
 ```
 
-### Command Classes
-This section lists all the command classes supported by the device. This is mostly for information, and if you're unsure, it does not hurt to leave classes out of the file (or even to add classes into the file). Where this information is required is where we need to add command class options to modify the way the binding interacts with a device.
-
-```
-	<CommandClasses>
-		<Class><id>0x20</id></Class>
-		<Class><id>0x26</id></Class>
-		<Class><id>0x27</id></Class>
-		<Class><id>0x70</id></Class>
-		<Class><id>0x72</id></Class>
-		<Class><id>0x73</id></Class>
-		<Class><id>0x85</id></Class>
-		<Class><id>0x86</id></Class>
-		<Class><id>0x8e</id></Class>
-	</CommandClasses>
-```
-
-The database allows for device specific modifications to the way command classes work. This allows us to work around bugs in devices that would otherwise cause the binding to timeout requests, or request information that the device will not correctly support. While we don't want to remove classes or requests from a device when it really is supported, timed out requests also slow down the binding (for up to 15 seconds) and need to be avoided.
-
-* ```<endpoint>1</endpoint>``` specifies the endpoint for this class. By default, endpoint 0 (ie root node) will be used, but if you want to set configuration for a specific endpoint, then the ```<Class>``` can be duplicated with the same ```<id>``` and a different ```<endpoint>```.
-* ```<isGetSupported>false</isGetSupported>``` stops the binding requesting updates for this command class (ie GET requests). Some devices will not respond to these requests for some command classes when polled (ie they will only send a notification to an association group following an alarm, or periodic update). This option stops the binding making these requests which will time out. This defaults to ```true```.
-* ```<removeClass>true</removeClass>``` will remove the command class from the device. Some devices may report that they support a command class, but they actually don't. Removing the class stops the binding requesting information that will then fail.
-
-The example below shows where these options are inserted into the database
-
-```
-	<CommandClasses>
-		<Class><id>0x30</id></Class>
-		<Class>
-			<id>0x31</id>
-			<isGetSupported>false</isGetSupported>
-		</Class>
-		<Class>
-			<id>0x84</id>
-			<removeClass>true</removeClass>
-		</Class>
-```
 
 ### Configuration Parameters
 This provides a list of configuration parameters that the device supports. This information is generally provided in the device manual, or in the pepper1 database.
@@ -175,6 +138,44 @@ Note the ```<SetToController>true</SetToController>``` tag is intended to tell t
 			<SetToController>true</SetToController>
 		</Group>
 	</Associations>
+```
+
+### Command Classes
+This section lists all the command classes supported by the device. This is mostly for information, and if you're unsure, it does not hurt to leave classes out of the file (or even to add classes into the file). Where this information is required is where we need to add command class options to modify the way the binding interacts with a device.
+
+```
+	<CommandClasses>
+		<Class><id>0x20</id></Class>
+		<Class><id>0x26</id></Class>
+		<Class><id>0x27</id></Class>
+		<Class><id>0x70</id></Class>
+		<Class><id>0x72</id></Class>
+		<Class><id>0x73</id></Class>
+		<Class><id>0x85</id></Class>
+		<Class><id>0x86</id></Class>
+		<Class><id>0x8e</id></Class>
+	</CommandClasses>
+```
+
+The database allows for device specific modifications to the way command classes work. This allows us to work around bugs in devices that would otherwise cause the binding to timeout requests, or request information that the device will not correctly support. While we don't want to remove classes or requests from a device when it really is supported, timed out requests also slow down the binding (for up to 15 seconds) and need to be avoided.
+
+* ```<endpoint>1</endpoint>``` specifies the endpoint for this class. By default, endpoint 0 (ie root node) will be used, but if you want to set configuration for a specific endpoint, then the ```<Class>``` can be duplicated with the same ```<id>``` and a different ```<endpoint>```.
+* ```<isGetSupported>false</isGetSupported>``` stops the binding requesting updates for this command class (ie GET requests). Some devices will not respond to these requests for some command classes when polled (ie they will only send a notification to an association group following an alarm, or periodic update). This option stops the binding making these requests which will time out. This defaults to ```true```.
+* ```<removeClass>true</removeClass>``` will remove the command class from the device. Some devices may report that they support a command class, but they actually don't. Removing the class stops the binding requesting information that will then fail.
+
+The example below shows where these options are inserted into the database
+
+```
+	<CommandClasses>
+		<Class><id>0x30</id></Class>
+		<Class>
+			<id>0x31</id>
+			<isGetSupported>false</isGetSupported>
+		</Class>
+		<Class>
+			<id>0x84</id>
+			<removeClass>true</removeClass>
+		</Class>
 ```
 
 ## Multi Language Support
