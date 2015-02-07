@@ -30,3 +30,8 @@ It should also be noted that the wakeup period is not linked to the period at wh
 Associations are used by ZWave devices to send commands from one device to another, independent of the controller. This could be used to turn on a light when a movement sensor is triggered. Associations are also used to send state updates to the controller when the state of a device changes. For example, if you turn a light on, the device will let the controller know so that the state of the light is shown correctly within openHAB.
 If your device supports associations, then generally you will want to configure at least one association to the controller. Often the device will have a special association group that is used specifically to update the main controller - this will send all notifications to the controller to keep it informed about the devices state.
 
+## Battery Devices
+
+It should be noted that battery operated devices in zwave normally sleep most of the time. This means that they can not be configured until they wake up. The binding will queue messages for the device until it wakes, but this wakeup time is normally set to be many minutes, or, more often at least one hour. When the device wakes up, it will only stay awake for a few seconds - once the binding has no further information to send, it waits 2 seconds in case something further is required, and then tells the device to go back to sleep.
+
+For the binding to configure a device, it needs to send the wakeup notification. This is not the same as the device sending data (eg temperature, door status etc). So, just because your door sensor has updated its status, doesn't mean the device has woken up and is available for configuration. This is configured in the wakeup class.
