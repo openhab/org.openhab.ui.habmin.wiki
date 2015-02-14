@@ -119,20 +119,21 @@ This provides a list of configuration parameters that the device supports. This 
 		</Parameter>
 ```
 
-#### _Type_ field
+#### ```<Type>``` field
 The <Type> field allows the file to specify how the interface can interpret the data. The following values are allowed.
 * ```list```. Only values from the ```<Item>``` list may be selected.
 * ```multilist```. Only values from the ```<Item>``` list may be selected, however multiple values can be selected at once. The system will add together all the values - this allows bit masks to be specified.
 * ```freelist```. Values from the ```<Item>``` list may be selected, or another value can be manually typed in so long as it is between the ```<Minimum>``` and ```<Maximum>``` specified values.
 * Any other name in the ```<Type>``` field will be treated as a decimal value and must be between the ```<Minimum>``` and ```<Maximum>``` specified values.
 
-#### _WriteOnly_ field
+#### ```<WriteOnly>``` field
 The ```<WriteOnly>true</WriteOnly>``` tag identifies the configuration parameter as one that can no be read-back. Some devices have such parameters, and attempting to read them will result in a timeout. This slows down the binding communications in general, and needs to be avoided. It is especially problematic during the initialisation phase where configuration information is updated. Configuration parameters that do not respond to requests need to be identified and the ```<WriteOnly>true</WriteOnly>``` tag added.
 
 
 ### Association Configuration
 This section lists all the association groups supported by the device. This information is generally provided in the device manual, or in the pepper1 database.
-Note the ```<SetToController>true</SetToController>``` tag is intended to tell the system that this should automatically be set to provide reports to the controller.
+
+The ```<SetToController>true</SetToController>``` tag is intended to tell the system that this should automatically be set to provide reports to the controller.
 
 ```
 	<Associations>
