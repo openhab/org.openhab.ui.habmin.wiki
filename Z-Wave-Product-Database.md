@@ -13,7 +13,9 @@ Two types of file are used - the _products_ file, and the _device_ files. Note t
 ## Product File
 There is a single product file. This provides the top level manufacturer information and links to the individual device files.
 
-Part of the file is shown below. There is a section for each manufacturer, and within this, a section for each product. Products are linked using the _Type_ and _Id_, as well as the _VersionMin_ and _VersionMax_, and this is specified within the _Reference_ tag. Multiple references are allowed for a single product, and this is shown in the Fibaro section. Note that the _Type_ and _Id_ must be specified as hexadecimal values. _VersionMin_ and _VersionMax_ are decimal values. With these specifiers, different config files may be specified for different versions of the device if needed.
+Part of the file is shown below. There is a section for each manufacturer, and within this, a section for each product. Products are referenced using the _Type_ and _Id_, and this is specified within the _Reference_ tag. Multiple references are allowed for a single product, and this is shown in the Fibaro section. Note that the _Type_ and _Id_ must be specified as hexadecimal values.
+
+Products with multiple versions can be handled in two possible ways. Some manufacturers will keep the _Type_ and _Id_ the same for different versions, and just increment the application version within the device - others will change the _Type_ and _Id_ and may or may not change the application version. If the application version is updated, then this can be handled with the _VersionMin_ and _VersionMax_ parameters in the _ConfigFile_ tag - thus allowing multiple configuration files to be specified dependant on the version of the device. So long as the application version is updated, then it is probably best to use this method. If the application version remains constant, and the _Type_ and _Id_ are modified, then a completely new device needs to be generated. _VersionMin_ and _VersionMax_ are decimal values specified as a double with one decimal place.
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
@@ -25,8 +27,6 @@ Part of the file is shown below. There is a section for each manufacturer, and w
 			<Reference>
 				<Type>0002</Type>
 				<Id>0001</Id>
-				<VersionMin>0001</VersionMax>
-				<VersionMan>0001</VersionMax>
 			</Reference>
 			<Model>Z-Stick S2</Model>
 			<Label lang="en">USB Controller</Label>
@@ -55,7 +55,8 @@ Part of the file is shown below. There is a section for each manufacturer, and w
 			</Reference>
 			<Model>FGD211</Model>
 			<Label lang="en">Universal Dimmer 500W</Label>
-			<ConfigFile>fibaro/fgd211.xml</ConfigFile>
+			<ConfigFile VersionMax=“1.8">fibaro/fgd211-18.xml</ConfigFile>
+			<ConfigFile VersionMin=“2.1” VersionMax="2.3">fibaro/fgd211-21.xml</ConfigFile>
 		</Product>
 ```
 
