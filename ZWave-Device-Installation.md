@@ -8,6 +8,8 @@ It is important that a device is included into the network physically configured
 Once included in the network, for a device to be usable, a number of additional steps need to be completed.
 For battery devices, the WAKEUP command class needs to be configured. Battery devices are generally sleeping in order to reduce power consumption, and they only wake periodically to allow configuration. When they wake, they will send a notification to the controller once the WAKEUP configuration is complete. Prior to this, the device needs to be within close range of the controller so that it can communicate directly. It can then send a Node Information Frame (NIF) which when received by the controller will be treated the same as a wakeup. It should be noted that the NIF is not routed within the mesh network, and therefore the device must be in direct range of the controller. The NIF is often sent by pressing a button on a battery device 3 times.
 
+A common mistake is to think that because a device is sending sensor data, that the wakeup is configured - this is not necessarily the case. For the binding to configure the device, it must wake up by sending either the NIF (manual wakeup) or the wakeup class will cause it to periodically send the wakeup notification. If it sends sensor data, the device is only in a sending state - not a listening state.
+
 Once the WAKEUP class is configured, the WAKEUP_NOTIFICATION can be sent directly to the controller, and this will be routed within the network.
 
 Next, for a device to send status updates to the controller, an association is normally configured. An association will send a message from the device, to the controller, whenever the status changes (eg you switch on a light), or for sensor devices, it may send periodic updates of temperature/light/power/etc to the controller.
@@ -24,6 +26,8 @@ NOTE: currently there is no immediate feedback on this process, so once you sele
 The WAKEUP command class configuration is done through HABmin. Normally, if you have set ```masterController = true``` in the binding configuration, then the binding will ensure that this is set correctly when the binding initialises. To perform this manually, you should go into the Wakeup configuration section in the device configuration in HABmin and change the wakeup time. This will ensure the binding sets the time, and the controller ID.
 Note that setting too short a time may adversely affect the battery life of the device. As a rule, a time of 30 to 60 minutes is probably acceptable from a battery life and usability perspective.
 It should also be noted that the wakeup period is not linked to the period at which sensor data is sent - this is normally configured separately via a configuration parameter.
+
+**NOTE** the binding is only able to configure the device when it wakes up and sends a wakeup notification, or a node information frame (which is only sent following a manual wakeup by pressing an install type button on the device).
 
 ### Associations
 
