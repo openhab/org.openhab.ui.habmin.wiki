@@ -203,7 +203,7 @@ Some devices may report incorrect information when queried, or the functionality
 <tr><td>Command Class</td><td>Option</td><td>Description</td></tr>
 </thead>
 <tbody>
-<tr><td rowspan="3">METER</td><td>meterCanReset</td><td>set to ```true``` to specify that the meter can be reset</td></tr>
+<tr><td rowspan="3">METER</td><td>meterCanReset</td><td>set to true to specify that the meter can be reset</td></tr>
 <tr><td>meterType</td><td>
 ELECTRIC<br/>
 GAS<br/>
@@ -228,9 +228,6 @@ W_Pulses<br/>
 </tbody>
 </table>
 
-
-#### Manufacturer Specific Command Class
-Some devices support the **Manufacturer Proprietary** command class. This class is used to support functions that the device manufacturer has added, that do not fit within the standard functions defined by the ZWave standard classes.
 
 
 
