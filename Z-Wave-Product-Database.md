@@ -175,9 +175,10 @@ This section lists all the command classes supported by the device. This is most
 
 The database allows for device specific modifications to the way command classes work. This allows us to work around bugs in devices that would otherwise cause the binding to timeout requests, or request information that the device will not correctly support. While we don't want to remove classes or requests from a device when it really is supported, timed out requests also slow down the binding (for up to 15 seconds) and need to be avoided.
 
-* ```<endpoint>1</endpoint>``` specifies the endpoint for this class. By default, endpoint 0 (ie root node) will be used, but if you want to set configuration for a specific endpoint, then the ```<Class>``` can be duplicated with the same ```<id>``` and a different ```<endpoint>```.
+* ```<endpoint>1</endpoint>``` specifies the endpoint for this class. By default, endpoint 0 (i.e. root node) will be used, but if you want to set configuration for a specific endpoint, then the ```<Class>``` can be duplicated with the same ```<id>``` and a different ```<endpoint>```.
 * ```<isGetSupported>false</isGetSupported>``` stops the binding requesting updates for this command class (ie GET requests). Some devices will not respond to these requests for some command classes when polled (ie they will only send a notification to an association group following an alarm, or periodic update). This option stops the binding making these requests which will time out. This defaults to ```true```.
 * ```<removeClass>true</removeClass>``` will remove the command class from the device. Some devices may report that they support a command class, but they actually don't. Removing the class stops the binding requesting information that will then fail.
+* ```<addClass>true</addClass>``` will add the command class to the device. Some devices may not report that they support a command class, but they actually do. This allows classes that aren't notified to be added.
 
 The example below shows where these options are inserted into the database
 
@@ -193,6 +194,45 @@ The example below shows where these options are inserted into the database
 			<removeClass>true</removeClass>
 		</Class>
 ```
+
+#### Command Class Specific Configuration
+Some devices may report incorrect information when queried, or the functionality they report may not work as expected, and we might want to modify it.  Some command classes therefore support class specific configuration as detailed below.
+
+<table>
+<thead>
+<tr><td>Command Class</td><td>Option</td><td>Description</td></tr>
+</thead>
+<tbody>
+<tr><td rowspan="3">METER</td><td>meterCanReset</td><td>set to ```true``` to specify that the meter can be reset</td></tr>
+<tr><td>meterType</td><td>
+ELECTRIC<br/>
+GAS<br/>
+WATER<br/>
+</td></tr>
+<tr><td>meterScale</td><td>
+E_KWh<br/>
+E_KVAh<br/>
+E_W<br/>
+E_Pulses<br/>
+E_V<br/>
+E_A<br/>
+E_Power_Factor<br/>
+G_Cubic_Meters<br/>
+G_Cubic_Feet<br/>
+G_Pulses<br/>
+W_Cubic_Meters<br/>
+W_Cubic_Feet<br/>
+W_Gallons<br/>
+W_Pulses<br/>
+</td></tr>
+</tbody>
+</table>
+
+
+#### Manufacturer Specific Command Class
+Some devices support the **Manufacturer Proprietary** command class. This class is used to support functions that the device manufacturer has added, that do not fit within the standard functions defined by the ZWave standard classes.
+
+
 
 ## Multi Language Support
 The files support multiple languages. Each label, or help message can be duplicated with a language attribute. This is shown below.
