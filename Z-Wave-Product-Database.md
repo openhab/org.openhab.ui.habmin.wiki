@@ -177,8 +177,8 @@ The database allows for device specific modifications to the way command classes
 
 * ```<endpoint>1</endpoint>``` specifies the endpoint for this class. By default, endpoint 0 (i.e. root node) will be used, but if you want to set configuration for a specific endpoint, then the ```<Class>``` can be duplicated with the same ```<id>``` and a different ```<endpoint>```.
 * ```<isGetSupported>false</isGetSupported>``` stops the binding requesting updates for this command class (ie GET requests). Some devices will not respond to these requests for some command classes when polled (ie they will only send a notification to an association group following an alarm, or periodic update). This option stops the binding making these requests which will time out. This defaults to ```true```.
-* ```<removeClass>true</removeClass>``` will remove the command class from the device. Some devices may report that they support a command class, but they actually don't. Removing the class stops the binding requesting information that will then fail.
-* ```<addClass>true</addClass>``` will add the command class to the device. Some devices may not report that they support a command class, but they actually do. This allows classes that aren't notified to be added.
+* ```<remove>true</remove>``` will remove the command class from the device. Some devices may report that they support a command class, but they actually don't. Removing the class stops the binding requesting information that will then fail.
+* ```<add>true</add>``` will add the command class to the device. Some devices may not report that they support a command class, but they actually do. This allows classes that aren't notified to be added.
 
 The example below shows where these options are inserted into the database
 
@@ -191,7 +191,7 @@ The example below shows where these options are inserted into the database
 		</Class>
 		<Class>
 			<id>0x84</id>
-			<removeClass>true</removeClass>
+			<remove>true</remove>
 		</Class>
 ```
 
