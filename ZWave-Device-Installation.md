@@ -38,4 +38,9 @@ If your device supports associations, then generally you will want to configure 
 
 It should be noted that battery operated devices in zwave normally sleep most of the time. This means that they can not be configured until they wake up. The binding will queue messages for the device until it wakes, but this wakeup time is normally set to be many minutes, or, more often at least one hour. When the device wakes up, it will only stay awake for a few seconds - once the binding has no further information to send, it waits 2 seconds in case something further is required, and then tells the device to go back to sleep.
 
+When installing a new battery device, you first need to include it into the network, then wake it up manually to allow the binding to configure the wake up parameters. Normally you can wake the device by pressing a button on the device 3 times, but you should check the devices instructions.
+
 For the binding to configure a device, it needs to send the wakeup notification. This is not the same as the device sending data (eg temperature, door status etc). So, just because your door sensor has updated its status, doesn't mean the device has woken up and is available for configuration. This is configured in the wakeup class.
+
+Until a battery device has been woken up, it will show as uninitialised in HABmin (grey dot). Also, when the binding is restarted, it will also show with a grey dot until the first wakeup period (this is normally between one hour and one day).
+
