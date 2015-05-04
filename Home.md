@@ -1,17 +1,12 @@
-_HABmin version2 - ultimately targeted toward [openHAB2](https://github.com/openhab/openhab2)._
+_HABmin version2 - ultimately targeted toward [OpenHAB2](https://github.com/openhab/openhab2)._
 
-The goal of HABmin2 is to provide a modern, professional and portable user interface for openHAB,
+The goal of HABmin2 is to provide a modern, professional and portable user interface for OpenHAB,
 providing both user and administrative functions (eg sitemaps for users, and configuration utilities
 to aid setup). It is written in such a way that it can be compiled as a native application for mobile
 devices using [Apache Cordova](http://cordova.apache.org/). This provides a portable application that
 with a small amount of work should run as a native application on a diverse range of devices.
 
-HABmin is intended as a complete GUI for the openHAB Home Automation system. It is in early and
-[active development](https://github.com/cdjackson/HABmin2/blob/master/CHANGELOG.md), and as the
-ultimate target is openHAB2, which is also being actively developed, features are varied.
-In general, I'm focusing on features that I don't anticipate will change too much in OH2, or where
-the changes on the server side will not greatly impact the client.
-
+For information and status of the developments, visit the [project GitHub page](https://github.com/cdjackson/HABmin2).
 
 Features
 ========
