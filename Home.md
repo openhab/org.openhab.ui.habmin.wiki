@@ -25,3 +25,48 @@ Features
 * **Graphical rule editor**. No need to learn rule syntax.
 * **International support**. Currently translated in English, Deutsch, Français. Add support for your language...
 * Available as native app for **Android**.
+
+
+Screenshots
+===========
+The following images show a selection of screenshots. Note that the theme is user selectable, although most images are shown with a dark (*slate*) theme (except the mobile sitemap image).
+
+Graphing a saved chart...
+
+![charting](https://github.com/cdjackson/HABmin2/wiki/screenshots/charting-saved.png)
+
+
+Editing a saved chart...
+
+![charting-editor](https://github.com/cdjackson/HABmin2/wiki/screenshots/charting-edit.png)
+
+
+Editing rules (graphical editor)...
+
+![rules-block](https://github.com/cdjackson/HABmin2/wiki/screenshots/rules-blocks.png)
+
+
+Editing rules (text editor)...
+
+![rules-source](https://github.com/cdjackson/HABmin2/wiki/screenshots/rules-source.png)
+
+
+Dashboard view (Paper theme, French localisation)...
+
+![dashboard](https://github.com/cdjackson/HABmin2/wiki/screenshots/dashboard.png)
+
+
+ZWave device configuration...
+
+![zwave-config](https://github.com/cdjackson/HABmin2/wiki/screenshots/zwave-config.png)
+
+
+ZWave network routing diagram...
+
+![zwave-network](https://github.com/cdjackson/HABmin2/wiki/screenshots/zwave-network.png)
+
+
+Sitemaps (mobile view using *yeti* theme)...
+
+![sitemap](https://github.com/cdjackson/HABmin2/wiki/screenshots/sitemap-mobile-yeti.png)
+
