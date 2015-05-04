@@ -1,7 +1,4 @@
-HABmin2
-=======
-
-HABmin version2 - ultimately targeted toward [openHAB2](https://github.com/openhab/openhab2).
+_HABmin version2 - ultimately targeted toward [openHAB2](https://github.com/openhab/openhab2)._
 
 The goal of HABmin2 is to provide a modern, professional and portable user interface for openHAB,
 providing both user and administrative functions (eg sitemaps for users, and configuration utilities
