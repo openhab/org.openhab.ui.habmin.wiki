@@ -1,5 +1,6 @@
 ### Overview
 * [[Home]]
+* [[Themes]]
 * [[Contributing]]
 
 ### Installation
