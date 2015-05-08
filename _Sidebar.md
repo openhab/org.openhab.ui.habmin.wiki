@@ -8,5 +8,8 @@
 * [[OpenHAB-2|OpenHAB-2 Installation]]
 * [[Android|Android Installation]]
 
+### Dashboard
+* [[Overview|Dashboard Overview]]
+
 ### ZWave
 * [[ZWave Device Installation]]
