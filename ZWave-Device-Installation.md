@@ -14,7 +14,7 @@ Once the WAKEUP class is configured, the WAKEUP_NOTIFICATION can be sent directl
 
 Next, for a device to send status updates to the controller, an association is normally configured. An association will send a message from the device, to the controller, whenever the status changes (eg you switch on a light), or for sensor devices, it may send periodic updates of temperature/light/power/etc to the controller.
 
-### Inclusion and Exclusion
+## Inclusion and Exclusion
 
 HABmin provides functions to include and exclude devices from the ZWave network. In the ZWave Network Menu is an Include and Exclude option - selecting either of these will put the controller into include or exclude mode for 30 seconds.
 
@@ -22,14 +22,14 @@ Once the controller is in this mode, you should press the appropriate button on 
 
 NOTE: currently there is no immediate feedback on this process, so once you select the option to put the device into include/exclude mode, you should not wait for feedback in HABmin. Once complete you can update the node list by clicking on the zwave binding in the binding list and see if your new (or existing) device has been added (or removed). HABmin will periodically update the device list, so new devices will be seen in this list, and excluded devices will be removed.
 
-### Wakeup Configuration
+## Wakeup Configuration
 The WAKEUP command class configuration is done through HABmin. Normally, if you have set ```masterController = true``` in the binding configuration, then the binding will ensure that this is set correctly when the binding initialises. To perform this manually, you should go into the Wakeup configuration section in the device configuration in HABmin and change the wakeup time. This will ensure the binding sets the time, and the controller ID.
 Note that setting too short a time may adversely affect the battery life of the device. As a rule, a time of 30 to 60 minutes is probably acceptable from a battery life and usability perspective.
 It should also be noted that the wakeup period is not linked to the period at which sensor data is sent - this is normally configured separately via a configuration parameter.
 
 **NOTE** the binding is only able to configure the device when it wakes up and sends a wakeup notification, or a node information frame (which is only sent following a manual wakeup by pressing an install type button on the device).
 
-### Associations
+## Associations
 
 Associations are used by ZWave devices to send commands from one device to another, independent of the controller. This could be used to turn on a light when a movement sensor is triggered. Associations are also used to send state updates to the controller when the state of a device changes. For example, if you turn a light on, the device will let the controller know so that the state of the light is shown correctly within openHAB.
 If your device supports associations, then generally you will want to configure at least one association to the controller. Often the device will have a special association group that is used specifically to update the main controller - this will send all notifications to the controller to keep it informed about the devices state.
