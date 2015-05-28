@@ -15,5 +15,5 @@
 ### Automation
 * [[Graphical Rule Designer]]
 
-### Binding Specific Configuration
+### Binding Specific
 * [[ZWave Device Installation]]
