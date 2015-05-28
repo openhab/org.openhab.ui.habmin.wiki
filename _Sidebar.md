@@ -12,5 +12,8 @@
 * [[Dashboard|Dashboard Overview]]
 * [[Charting]]
 
+### Automation
+* [[Graphical Rule Designer]]
+
 ### ZWave
 * [[ZWave Device Installation]]
