@@ -2,12 +2,19 @@ This page describes the XML product database used within HABmin for defining the
 
 It is worth understanding that the database is not required for the binding to work with a particular device. The database allows the system to identify a device, and to provide configuration information about a device. Additionally, it allows modification of functionality that in an ideal world would be automatically provided by the device, but many devices have bugs or quirks that we need to work around.
 
+## Adding devices to the database
+
 You are encouraged to add your devices to the database and submit a pull request. If you are not comfortable submitting a PR, then please generate the XML files and raise an issue, pasting the XML into the issue.
 
+### With Eclipse
 Within Eclipse, the database is shown in the zwave binding in the Project Explorer under a folder called _database_ (see the image below). Within here, there is the _products.xml_ file, which is the master device file, and a number of directories that contain the specific configuration for devices.
 
 ![ZWave Product Database](https://raw.github.com/wiki/cdjackson/HABmin/habmin_zwave_database_eclipse.png)
 
+### Without Eclipse
+If you don't have Eclipse IDE installed with the source code of openhab, you can still help generate the XML required. If you browse the database in the [zwave binding repository](https://github.com/openhab/openhab/tree/master/bundles/binding/org.openhab.binding.zwave/database) you can see the existing XML files for other devices. The easiest thing to do is to find a similar device and edit it to contain the correct information for the new device, then past it into an issue in the openhab issue tracker so that it can be added to the binding.
+
+# Database Structure
 Two types of file are used - the _products_ file, and the _device_ files. Note that HABmin provides a _Product Explorer_ to allow viewing of the database which allows database file content to be checked even without the device. The _Product Explorer_ lists all the configuration parameters, association groups and command classes. Command classes that are not currently supported within openHAB are indicated by a yellow warning indicator.
 
 ## Product File
