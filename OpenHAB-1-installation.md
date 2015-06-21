@@ -9,3 +9,5 @@ Packages are available for easy install - either for a web server (ie. installat
 Then grab the appropriate ZIP file from the [releases folder](https://github.com/cdjackson/HABmin2/releases) or the latest snapshot from the [working folder](https://github.com/cdjackson/HABmin2/tree/master/output). Generally the ```-release``` version, however a ```-debug``` version is also supplied.  Unzip the file into a folder webapps/habmin2 in your openhab installation folder.
 
 Then open the browser at http://openhab server/habmin2.
+
+**NOTE:** Downloading binaries off Github can be problematic - they are often truncated. To avoid this, click on the _RAW_ link when you select the file you want to download. If HABmin fails to run, check the file size is correct. 
