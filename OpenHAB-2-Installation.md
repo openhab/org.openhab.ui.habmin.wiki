@@ -8,3 +8,5 @@ the [working folder](https://github.com/cdjackson/HABmin2/tree/master/output) an
   is available, this dependency will be removed.
 
 Then open your browser at http://openhab server/habmin/index.html or follow the link from the OpenHAB dashboard.
+
+**NOTE:** Downloading binaries off Github can be problematic - they are often truncated. To avoid this, click on the _RAW_ link when you select the file you want to download. If HABmin fails to run, check the file size is correct.
