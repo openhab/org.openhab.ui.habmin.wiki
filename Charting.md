@@ -1,4 +1,6 @@
-HABmin provides a flexible charting system for plotting historical data. Items can be plotted, and then the graph saved. Note that this is not linked in any way to the charts defined within an OpenHAB sitemap.
+HABmin provides a flexible charting system for plotting historical data. Items can be plotted, and then the graph saved for later retrieval. Currently line and bar charts are available, and the chart allows extensive customisation.
+
+Note that this is not linked in any way to the charts defined within an OpenHAB sitemap.
 
 If you have not yet saved any charts, then you need to select the _Items_ view in the chart screen. This is selected using the button on the top left of the window. Click this button and change the view to _Items_.  You will then be presented with a list of items available within your OpenHAB server as is shown below.
 
