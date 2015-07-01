@@ -134,7 +134,11 @@ The <Type> field allows the file to specify how the interface can interpret the 
 * Any other name in the ```<Type>``` field will be treated as a decimal value and must be between the ```<Minimum>``` and ```<Maximum>``` specified values.
 
 #### ```<WriteOnly>``` field
-The ```<WriteOnly>true</WriteOnly>``` tag identifies the configuration parameter as one that can no be read-back. Some devices have such parameters, and attempting to read them will result in a timeout. This slows down the binding communications in general, and needs to be avoided. It is especially problematic during the initialisation phase where configuration information is updated. Configuration parameters that do not respond to requests need to be identified and the ```<WriteOnly>true</WriteOnly>``` tag added.
+The ```<WriteOnly>true</WriteOnly>``` tag identifies the configuration parameter as one that can not be read-back. Some devices have such parameters, and attempting to read them will result in a timeout. This slows down the binding communications in general, and needs to be avoided. It is especially problematic during the initialisation phase where configuration information is updated. Configuration parameters that do not respond to requests need to be identified and the ```<WriteOnly>true</WriteOnly>``` tag added.
+
+
+#### ```<ReadOnly>``` field
+The ```<ReadOnly>true</ReadOnly>``` tag identifies the configuration parameter as one that can not be written to. Some devices have such parameters, and attempting to write to them will result in a timeout. This slows down the binding communications in general, and needs to be avoided. It is especially problematic during the initialisation phase where configuration information is updated. Configuration parameters that do not respond to write requests need to be identified and the ```<ReadOnly>true</ReadOnly>``` tag added.
 
 
 ### Association Configuration
