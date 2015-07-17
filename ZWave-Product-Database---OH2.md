@@ -20,6 +20,8 @@ defaultAssociationGroups
 
 
 ### Channel Properties
+Channels provide the interfaces into the ZWave devices functionality. They allow (for example) definition of a dimmer or switch, or metering data, temperatures etc. Channels could be defined for parameters associated with the configuration class, but this should be limited to the situation where such parameters are needed in a UI which is normally not the case.
+
 Channels are defined as follows.
 
 ```java
