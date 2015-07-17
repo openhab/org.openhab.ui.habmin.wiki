@@ -41,11 +41,50 @@ Channels are defined as follows.
 
 ### Command Classes
 
+The following table defines the command classes supported within the binding that are available to be bound to channels. Additional command classes are supported internally within the binding for internal use within the binding (eg to get the manufacturer information) however these can not be directly bound to a channel.
+
 | Command Class | Description |
 |---------------|-------------|
+| BASIC         |    |
 | SWITCH_MULTILEVEL  | Used to bind directly to a DIMMER.<br><br>Options:<br>```invertPercent```<br>```invertState``` |
 
 
 ### Configuration Parameters
 
 Defaults should be usable defaults - not just what the manufacturer sets!
+
+The description of configuration parameters is described in the ESH documentation. This section describes additional conventions that should be used within the ZWave binding to ensure that we have a consistent look and feel, and so the binding can know how things are defined.
+
+The binding defines two parameter groups (as below) to group configuration parameters and association groups. The XML definition needs to use these groups to ensure they are displayed correctly.
+
+```xml
+			<parameter-group name="configuration">
+				<context>setup</context>
+				<label>Configuration Parameters</label>
+				<description></description>
+			</parameter-group>
+			<parameter-group name="association">
+				<context>link</context>
+				<label>Association Groups</label>
+				<description></description>
+			</parameter-group>
+```
+
+Configuration parameters are defined as follows -:
+```xml
+			<parameter-group name="configuration">
+				<context>setup</context>
+				<label>Configuration Parameters</label>
+				<description></description>
+			</parameter-group>
+```
+
+Association group definitions are defined as follows -:
+```xml
+			<parameter name="group_2" type="integer" multiple="true"
+				groupName="association">
+				<label>Momentary hold</label>
+				<description><![CDATA[Triggered through a momentary switch hold]]></description>
+				<multipleLimit>16</multipleLimit>
+			</parameter>
+```
