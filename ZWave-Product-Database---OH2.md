@@ -36,7 +36,7 @@ Channels are defined as follows.
 |---------------|-------------|
 | endpoint      |  |
 | commandClass  | Defines the applicable ZWave command classes for this channel. It should be noted that multiple command classes can be defined if necessary, in which case they should be separated by a comma.<br><br>Note that the order is important because the binding will use the first named class for sending any command. In the above example ```SWITCH_MULTILEVEL,BASIC``` means that messages from both the ```SWITCH_MULTILEVEL``` and ```BASIC``` command classes will be used to set the state, but when sending commands to the device, the ```SWITCH_MULTILEVEL``` class will be used.|
-| commandClass:arg | Defines an argument to be passed into the command class converter. Arguments are defined below for each command class. |
+| commandClass:arg | Defines an argument to be passed into the command class converter. Arguments specific to each command class are defined below. The following arguments are defined for all (or most!) command classed.<br><br>```getSupported```: true or false - defaults to true. Used to stop polling for devices that do not respond when polling a specific command class. |
 
 
 ### Command Classes
@@ -45,8 +45,20 @@ The following table defines the command classes supported within the binding tha
 
 | Command Class | Description |
 |---------------|-------------|
-| BASIC         |    |
+| ALARM         |    |
+| BASIC         | Provides basic SET and GET of the default node value   |
+| CONFIGURATION |     |
+| METER         | Used to get measurements from a node.<br><br>Options:<br>```meterCanReset``` (default: false)<br>```meterType```<br><br>Meter Types:<br>```E_KWh```: Electricity watt hours<br>```E_KVAh```: Electricity kilowatt hours<br>```E_W```: Electricity Watts<br>```E_V```: Electricity Volts<br>```E_A```: Electricity Amps<br>```E_Pulses```: Electricity pulse counter<br>```E_Power_Factor```: Electricity power factor<br>```G_Cubic_Meters```: Gas use in cubic meters<br>```G_Cubic_Feet```: Gas use in cubic feet<br>```G_Pulses```: Gas pulse counter<br>```W_Cubic_Meters```: Water use in cubic meters<br>```W_Cubic_Feet```: Water use in cubic feet<br>```W_Gallons```: Water use in Gallons<br>```W_Pulses```: Water pulse counter   |
+| SENSOR_ALARM |    |
+| SENSOR_BINARY | Used to bind to a sensor.  |
+| SENSOR_MULTILEVEL | Used to bind to a sensor.  |
+| SWITCH_BINARY | Used to bind directly to a SWITCH   |
 | SWITCH_MULTILEVEL  | Used to bind directly to a DIMMER.<br><br>Options:<br>```invertPercent```<br>```invertState``` |
+| THERMOSTAT_FAN_MODE |    |
+| THERMOSTAT_FAN_STATE |   |
+| THERMOSTAT_MODE |   |
+| THERMOSTAT_OPERATING_STATE |    |
+| THERMOSTAT_SETPOINT |   |
 
 
 ### Configuration Parameters
