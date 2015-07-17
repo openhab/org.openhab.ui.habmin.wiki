@@ -34,7 +34,7 @@ Channels are defined as follows.
 |---------------|-------------|
 | endpoint      |  |
 | commandClass  | Defines the applicable ZWave command classes for this channel. It should be noted that multiple command classes can be defined if necessary, in which case they should be separated by a comma.<br><br>Note that the order is important because the binding will use the first named class for sending any command. In the above example ```SWITCH_MULTILEVEL,BASIC``` means that messages from both the ```SWITCH_MULTILEVEL``` and ```BASIC``` command classes will be used to set the state, but when sending commands to the device, the ```SWITCH_MULTILEVEL``` class will be used.|
-| commandClass:arg | Defines an argument to be passed into the command class converter. Arguments are defined below. |
+| commandClass:arg | Defines an argument to be passed into the command class converter. Arguments are defined below for each command class. |
 
 
 ### Command Classes
