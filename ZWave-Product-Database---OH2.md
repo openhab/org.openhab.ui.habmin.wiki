@@ -4,6 +4,8 @@ The database itself is not part of HABmin, but is linked into the Z-Wave binding
 
 You are encouraged to add your devices to the database and submit a pull request. If you are not comfortable submitting a PR, then please generate the XML files and raise an issue, pasting the XML into the issue.
 
+The OH2 database does not (currently!) use a product index file - everything is in the single file for a device. This does make maintenance a little easier...
+
 
 # Database Structure
 The database uses the standard ESH format for defining things - this document describes the *customisation* employed within the ZWave binding to define ZWave devices, and how HABmin will display descriptions etc.
