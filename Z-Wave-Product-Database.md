@@ -1,10 +1,10 @@
-This page describes the XML product database used within HABmin for defining the Z-Wave devices. The database itself is not part of HABmin, but is linked into the Z-Wave binding to ensure that it is version controlled - errors in the database can cause problems with the device or binding operation. Modifications therefore need to be made to the database, and the binding recompiled.
+This page describes the XML product database used within HABmin for defining the Z-Wave devices in OpenHAB1. The database itself is not part of HABmin, but is linked into the Z-Wave binding to ensure that it is version controlled - errors in the database can cause problems with the device or binding operation. Modifications therefore need to be made to the database, and the binding recompiled.
 
 It is worth understanding that the database is not required for the binding to work with a particular device. The database allows the system to identify a device, and to provide configuration information about a device. Additionally, it allows modification of functionality that in an ideal world would be automatically provided by the device, but many devices have bugs or quirks that we need to work around.
 
 ## Adding devices to the database
 
-You are encouraged to add your devices to the database and submit a pull request. If you are not comfortable submitting a PR, then please generate the XML files and raise an issue, pasting the XML into the issue.
+You are encouraged to add your devices to the database and submit a pull request. If you are not comfortable submitting a PR, then please generate the XML files and raise an issue, pasting the XML into the issue. Note that you can probably start by copying an existing file - possibly from the same manufacturer, as often the configuration is similar.
 
 ### With Eclipse
 Within Eclipse, the database is shown in the zwave binding in the Project Explorer under a folder called _database_ (see the image below). Within here, there is the _products.xml_ file, which is the master device file, and a number of directories that contain the specific configuration for devices.
@@ -20,7 +20,7 @@ Two types of file are used - the _products_ file, and the _device_ files. Note t
 ## Product File
 There is a single product file. This provides the top level manufacturer information and links to the individual device files.
 
-Part of the file is shown below. There is a section for each manufacturer, and within this, a section for each product. Products are referenced using the _Type_ and _Id_, and this is specified within the _Reference_ tag. Multiple references are allowed for a single product, and this is shown in the Fibaro section. Note that the _Type_ and _Id_ must be specified as hexadecimal values.
+Part of the file is shown below. There is a section for each manufacturer, and within this, a section for each product. New products need to be added into the exiting manufacturer. Products are referenced using the _Type_ and _Id_, and this is specified within the _Reference_ tag. Multiple references are allowed for a single product, and this is shown in the Fibaro section. Note that the _Type_ and _Id_ must be specified as hexadecimal values.
 
 Products with **multiple versions** can be handled in two possible ways. Some manufacturers will keep the _Type_ and _Id_ the same for different versions, and just increment the application version within the device - others will change the _Type_ and _Id_ and may or may not change the application version. If the application version is updated, then this can be handled with the _VersionMin_ and _VersionMax_ parameters in the _ConfigFile_ tag - thus allowing multiple configuration files to be specified dependant on the version of the device. So long as the application version is updated, then it is probably best to use this method. If the application version remains constant, and the _Type_ and _Id_ are modified, then a completely new device needs to be generated. _VersionMin_ and _VersionMax_ are decimal values specified as a double with one decimal place.
 
@@ -134,7 +134,11 @@ The <Type> field allows the file to specify how the interface can interpret the 
 * Any other name in the ```<Type>``` field will be treated as a decimal value and must be between the ```<Minimum>``` and ```<Maximum>``` specified values.
 
 #### ```<WriteOnly>``` field
-The ```<WriteOnly>true</WriteOnly>``` tag identifies the configuration parameter as one that can no be read-back. Some devices have such parameters, and attempting to read them will result in a timeout. This slows down the binding communications in general, and needs to be avoided. It is especially problematic during the initialisation phase where configuration information is updated. Configuration parameters that do not respond to requests need to be identified and the ```<WriteOnly>true</WriteOnly>``` tag added.
+The ```<WriteOnly>true</WriteOnly>``` tag identifies the configuration parameter as one that can not be read-back. Some devices have such parameters, and attempting to read them will result in a timeout. This slows down the binding communications in general, and needs to be avoided. It is especially problematic during the initialisation phase where configuration information is updated. Configuration parameters that do not respond to requests need to be identified and the ```<WriteOnly>true</WriteOnly>``` tag added.
+
+
+#### ```<ReadOnly>``` field
+The ```<ReadOnly>true</ReadOnly>``` tag identifies the configuration parameter as one that can not be written to. Some devices have such parameters, and attempting to write to them will result in a timeout. This slows down the binding communications in general, and needs to be avoided. It is especially problematic during the initialisation phase where configuration information is updated. Configuration parameters that do not respond to write requests need to be identified and the ```<ReadOnly>true</ReadOnly>``` tag added.
 
 
 ### Association Configuration
