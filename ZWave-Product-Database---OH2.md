@@ -6,7 +6,7 @@ You are encouraged to add your devices to the database and submit a pull request
 
 The OH2 database does not (currently!) use a product index file - everything is in the single file for a device. This does make maintenance a little easier...
 
-I have created a simple converter to convert much of the OpenHAB1 database over to the new format. This provides the overall format, and the configuration elements of the file. It doesn't provide channel configuration, will likely have issues with naming, and there will no doubt be other issues that need to be manually resolved, but it's a good start. These files can be found [here](https://github.com/cdjackson/openhab/tree/zwave-database_converter/distribution/openhabhome/esh-zwave-things).
+I have created a simple converter to convert much of the OpenHAB1 database over to the new format. This provides the overall format, and the configuration elements of the file. It doesn't provide channel configuration, will likely have issues with naming, and there will no doubt be other issues that need to be manually resolved, but it's a good start. These files can be found [here](https://github.com/cdjackson/openhab/tree/zwave-database_converter/distribution/openhabhome/esh-zwave-things) - remember - they are provided to get you started, but please read below and modify the files as required.
 
 
 # Database Structure
