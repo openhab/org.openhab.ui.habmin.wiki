@@ -1,10 +1,12 @@
-This page describes the XML product database used within HABmin for defining the Z-Wave devices. The database itself is not part of HABmin, but is linked into the Z-Wave binding to ensure that it is version controlled - errors in the database can cause problems with the device or binding operation. Modifications therefore need to be made to the database, and the binding recompiled.
+This page describes the XML product database used within HABmin for defining the Z-Wave devices. This is a different format than used for OpenHAB1 as we've used the Eclipse SmartHome thing definition format (see the ESH documentation).
+
+The database itself is not part of HABmin, but is linked into the Z-Wave binding to ensure that it is version controlled - errors in the database can cause problems with the device or binding operation. Modifications therefore need to be made to the database, and the binding recompiled.
 
 You are encouraged to add your devices to the database and submit a pull request. If you are not comfortable submitting a PR, then please generate the XML files and raise an issue, pasting the XML into the issue.
 
 
 # Database Structure
-The database uses the standard ESH format for defining things - this document describes the customisation employed within the ZWave binding to define ZWave devices.
+The database uses the standard ESH format for defining things - this document describes the *customisation* employed within the ZWave binding to define ZWave devices, and how HABmin will display descriptions etc.
 
 The filename for things should follow the following conventions to ensure uniformity - ```manufacturer_model_versionMaj_versionMin.xml```. eg ```fibaro_fgd211_01_004.xml```. The version number contains two parts - the major and minor parts. The major part is specified as two numbers, and the minor part as three numbers - so version 1.4 will be specified as 01_004 as in the above example.
 
