@@ -1,8 +1,5 @@
 This page describes the XML product database used within HABmin for defining the Z-Wave devices. The database itself is not part of HABmin, but is linked into the Z-Wave binding to ensure that it is version controlled - errors in the database can cause problems with the device or binding operation. Modifications therefore need to be made to the database, and the binding recompiled.
 
-
-## Adding devices to the database
-
 You are encouraged to add your devices to the database and submit a pull request. If you are not comfortable submitting a PR, then please generate the XML files and raise an issue, pasting the XML into the issue.
 
 
@@ -15,8 +12,18 @@ The version used in the filename should be the minimum version for this device t
 
 
 ## Label Conventions
-HTML
-Short first line
+Labels should be kept short enough to fit within the space used by most UIs. HTML probably shouldn't be used for labels.
+
+Descriptions can be longer to provide detailed information on the device or the configuration options. HTML can be used by using the CDATA escape in the XML (eg ```<description><![CDATA[Universal <b>Dimmer</b> 500W]]></description>```). The first line should be short if using HTML to provide a brief description that can be displayed alongside the input. Longer data can be formatted using HTML and images can be inserted using the ```<img src="data:image/jpeg;base64 ... />``` convention.
+
+Note that this may note be supported in all user interfaces.
+
+The two images below show the same configuration description information displayed in HABmin. The first image is the compressed version that is displayed under the input entry, and the second is the extended description that is displayed in a separate dialog box when you click on the ellipsis at the end of the short description.
+
+![Short Description](https://github.com/cdjackson/HABmin2/wiki/screenshots/configDescription-inline.png)
+
+![Short Description](https://github.com/cdjackson/HABmin2/wiki/screenshots/configDescription-dialog.png)
+
 
 ## Thing Properties
 Thing properties are used to define the device level configuration as shown below.
