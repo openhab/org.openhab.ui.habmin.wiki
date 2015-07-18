@@ -60,7 +60,7 @@ Channels are defined as follows.
 |---------------|-------------|
 | endpoint      |  |
 | commandClass  | Defines the applicable ZWave command classes for this channel. It should be noted that multiple command classes can be defined if necessary, in which case they should be separated by a comma.<br><br>Note that the order is important because the binding will use the first named class for sending any command. In the above example ```SWITCH_MULTILEVEL,BASIC``` means that messages from both the ```SWITCH_MULTILEVEL``` and ```BASIC``` command classes will be used to set the state, but when sending commands to the device, the ```SWITCH_MULTILEVEL``` class will be used.|
-| commandClass:arg | Defines an argument to be passed into the command class converter. Arguments specific to each command class are defined below. The following arguments are defined for all (or most!) command classed.<br><br>```getSupported```: true or false - defaults to true. Used to stop polling for devices that do not respond when polling a specific command class. |
+| commandClass:arg | Defines an argument to be passed into the command class converter when converting data from the ZWave format to the ESH format. Arguments specific to each command class are defined below. The following arguments are defined for all (or most!) command classed.<br><br>```getSupported```: true or false - defaults to true. Used to stop polling for devices that do not respond when polling a specific command class. |
 
 
 ### Command Classes
