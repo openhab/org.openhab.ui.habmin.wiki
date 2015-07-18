@@ -37,10 +37,10 @@ Thing properties are used to define the device level configuration as shown belo
 |---------------|-------------|
 | vendor        | Name of the manufacturer |
 | model         | Model name of the device |
-| manufacturerId | The ZWave manufacturer ID |
+| manufacturerId | The ZWave manufacturer ID specified as a 4 digit hexadecimal value |
 | manufacturerRef | The device Type and ID for this device. These must be specified as 4 digit hexadecimal numbers with a colon separating the Type and ID. Note that multiple sets of Type:ID can be specified by separating them with a colon. It is also possible to use the * as a wildcard in the ID (eg 0104:* would select all devices with Type 0104 and any ID) |
-| versionMin   | The minimum device version number for this product |
-| versionMax   | The maximum device version number for this product |
+| versionMin   | The minimum device version number for this product - major and minor parts (eg 1.4) |
+| versionMax   | The maximum device version number for this product - major and minor parts (eg 1.8)  |
 | commandClass:ASSOCIATION:0:default | Sets a command class specific option. This is specified by having the ```commandClass``` specifier at the beginning of the line. This is followed by the command class name, the endpoint number, and the option. Note that endpoint 0 is used to specify the root endpoint (ie not using multichannel encap). |
 
 ### Channel Properties
