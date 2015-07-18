@@ -94,11 +94,9 @@ The following table defines the command classes supported within the binding tha
 
 ### Configuration Parameters
 
-Defaults should be usable defaults - not just what the manufacturer sets!
-
 The description of configuration parameters is described in the ESH documentation. This section describes additional conventions that should be used within the ZWave binding to ensure that we have a consistent look and feel, and so the binding can know how things are defined.
 
-The binding defines two parameter groups (as below) to group configuration parameters and association groups. The XML definition needs to use these groups to ensure they are displayed correctly.
+The binding expects you to define two parameter groups (as below) to group configuration parameters and association groups. The XML definition needs to use these groups to ensure they are displayed correctly.
 
 ```xml
 			<parameter-group name="configuration">
@@ -112,6 +110,11 @@ The binding defines two parameter groups (as below) to group configuration param
 				<description></description>
 			</parameter-group>
 ```
+
+A few comments on parameters and conventions -:
+* Defaults should be usable defaults - not just what the manufacturer sets!
+* Configuration parameter names should have the parameter ID at the beginning of the label so it ties up with zwave documentation
+* Keep options short enough that they fit in the selection boxes UIs use. Add extended information into the parameter description
 
 Configuration parameters are defined as follows. Note that the ```groupName="configuration"``` is important. -:
 ```xml
