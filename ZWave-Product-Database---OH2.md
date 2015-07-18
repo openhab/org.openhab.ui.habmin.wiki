@@ -82,16 +82,24 @@ The binding defines two parameter groups (as below) to group configuration param
 			</parameter-group>
 ```
 
-Configuration parameters are defined as follows -:
+Configuration parameters are defined as follows. Note that the ```groupName="configuration"``` is important. -:
 ```xml
-			<parameter-group name="configuration">
-				<context>setup</context>
-				<label>Configuration Parameters</label>
-				<description></description>
-			</parameter-group>
+			<parameter name="config_1" type="integer" groupName="configuration">
+				<label>1: Local protection</label>
+				<description><![CDATA[Enables/disables local entry. If activated module stops responding to S1 and S2 push buttons, SCENE ID and association commands will not be sent. Only exception is the B-button.]]></description>
+				<default>255</default>
+				<options>
+					<option value="0">No protection. Roller Shutter responds to push
+						buttons
+					</option>
+					<option value="2">Local protection active. Roller Shutter does
+						not respond to push buttons
+					</option>
+				</options>
+			</parameter>
 ```
 
-Association group definitions are defined as follows -:
+Association group definitions are defined as follows. Note that the ```groupName="association"``` is important. -:
 ```xml
 			<parameter name="group_2" type="integer" multiple="true"
 				groupName="association">
