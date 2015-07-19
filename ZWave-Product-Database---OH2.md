@@ -82,20 +82,20 @@ The following table defines the command classes supported within the binding tha
 
 | Command Class | Description |
 |---------------|-------------|
-| ALARM         |    |
+| ALARM         |  Options:<br>```alarmType```  |
 | BASIC         | Provides basic SET and GET of the default node value   |
 | CONFIGURATION |     |
 | METER         | Used to get measurements from a node.<br><br>Options:<br>```meterCanReset``` (default: false)<br>```meterType```: Sets the meter type<br>```meterScale```: Sets allowable scales. Separate multiple scales using a comma<br><br>Meter Types:<br>```ELECTRIC```: Electricity<br>```GAS```: Gas<br>```WATER```<br><br>Meter Scales:<br>```E_KWh```: Electricity watt hours<br>```E_KVAh```: Electricity kilowatt hours<br>```E_W```: Electricity Watts<br>```E_V```: Electricity Volts<br>```E_A```: Electricity Amps<br>```E_Pulses```: Electricity pulse counter<br>```E_Power_Factor```: Electricity power factor<br>```G_Cubic_Meters```: Gas use in cubic meters<br>```G_Cubic_Feet```: Gas use in cubic feet<br>```G_Pulses```: Gas pulse counter<br>```W_Cubic_Meters```: Water use in cubic meters<br>```W_Cubic_Feet```: Water use in cubic feet<br>```W_Gallons```: Water use in Gallons<br>```W_Pulses```: Water pulse counter   |
-| SENSOR_ALARM |    |
-| SENSOR_BINARY | Used to bind to a sensor.  |
-| SENSOR_MULTILEVEL | Used to bind to a sensor.  |
+| SENSOR_ALARM |  Options:<br>```alarmType```  |
+| SENSOR_BINARY | Used to bind to a sensor.<br>Options:<br>```sensorType```  |
+| SENSOR_MULTILEVEL | Used to bind to a sensor.<br>Options:<br>```sensorType```<br>```sensorScale```  |
 | SWITCH_BINARY | Used to bind directly to a SWITCH   |
 | SWITCH_MULTILEVEL  | Used to bind directly to a DIMMER.<br><br>Options:<br>```invertPercent```<br>```invertState``` |
 | THERMOSTAT_FAN_MODE |    |
 | THERMOSTAT_FAN_STATE |   |
 | THERMOSTAT_MODE |   |
 | THERMOSTAT_OPERATING_STATE |    |
-| THERMOSTAT_SETPOINT |   |
+| THERMOSTAT_SETPOINT | Options:<br>```setpointType```<br>```setpointScale```  |
 
 
 ### Configuration Parameters
