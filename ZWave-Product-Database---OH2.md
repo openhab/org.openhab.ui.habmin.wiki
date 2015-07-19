@@ -1,10 +1,12 @@
+***NOTE THAT THIS IS PRELIMINARY AS THE BINDING IS STILL IN HEAVY DEVELOPMENT***
+
 This page describes the XML product database used within HABmin for defining the Z-Wave devices. This is a different format than used for OpenHAB1 as we've used the Eclipse SmartHome thing definition format (see the ESH documentation).
 
 The database itself is not part of HABmin, but is linked into the Z-Wave binding to ensure that it is version controlled - errors in the database can cause problems with the device or binding operation. Modifications therefore need to be made to the database, and the binding recompiled.
 
 You are encouraged to add your devices to the database and submit a pull request. If you are not comfortable submitting a PR, then please generate the XML files and raise an issue, pasting the XML into the issue.
 
-The OH2 database does not (currently!) use a product index file - everything is in the single file for a device. This does make maintenance a little easier...
+The OH2 database does not (currently!) use a product index file - everything about the device is stored in the single file. This does make maintenance a little easier...
 
 I have created a simple converter to convert much of the OpenHAB1 database over to the new format. This provides the overall format, and the configuration elements of the file. It doesn't provide channel configuration, will likely have issues with naming, and there will no doubt be other issues that need to be manually resolved, but it's a good start. These files can be found [here](https://github.com/cdjackson/openhab/tree/zwave-database_converter/distribution/openhabhome/esh-zwave-things) - remember - they are provided to get you started, but please read below and modify the files as required.
 
@@ -102,7 +104,7 @@ The following table defines the command classes supported within the binding tha
 
 The description of configuration parameters is described in the ESH documentation. This section describes additional conventions that should be used within the ZWave binding to ensure that we have a consistent look and feel, and so the binding can know how things are defined.
 
-The binding expects you to define two parameter groups (as below) to group configuration parameters and association groups. The XML definition needs to use these groups to ensure they are displayed correctly.
+The binding expects you to define the parameter groups (as below) to group configuration parameters and association groups. The XML definition needs to use these groups to ensure they are displayed correctly.
 
 ```xml
 			<parameter-group name="configuration">
@@ -115,18 +117,27 @@ The binding expects you to define two parameter groups (as below) to group confi
 				<label>Association Groups</label>
 				<description></description>
 			</parameter-group>
+			<parameter-group name="tools">
+				<context>menu</context>
+				<label>Tools</label>
+				<description></description>
+			</parameter-group>
 ```
+
+The last group ```tools``` is used to add any configuration parameters that need to be treated as an action, and these may be placed into a menu. Typically this is linked with ```write_only``` parameters which are used in some devices to reset the device, or perform a function that has no meaningful information to be displayed.
 
 A few comments on parameters and conventions -:
 * Defaults should be usable defaults - not just what the manufacturer sets!
 * Configuration parameter names should have the parameter ID at the beginning of the label so it ties up with zwave documentation
-* Keep options short enough that they fit in the selection boxes UIs use. Add extended information into the parameter description
+* Keep option labels short enough that they fit in the selection boxes UIs use. Add extended information on each option into the parameter description
 
-Configuration parameters are defined as follows. Configuration parameters must be named ```config_x``` where ```x``` is the configuration parameter number. The binding uses this convention to know how to send the update to the device.
+Configuration parameters are defined as follows. Configuration parameters must be named ```config_x_y``` where ```x``` is the configuration parameter number and ```y``` is the length of the parameter. The binding uses this convention to know how to send the update to the device.
+
+Adding ```_wo``` to the end of the configuration marks this as ``write only``` (eg: ```config_1_1_wo```). This is needed to stop the binding requesting a readback of parameters that don't support reads and which will timeout if read.
 
 Note that the ```groupName="configuration"``` is important. -:
 ```xml
-			<parameter name="config_1" type="integer" groupName="configuration">
+			<parameter name="config_1_1" type="integer" groupName="configuration">
 				<label>1: Local protection</label>
 				<description><![CDATA[Enables/disables local entry. If activated module stops responding to S1 and S2 push buttons, SCENE ID and association commands will not be sent. Only exception is the B-button.]]></description>
 				<default>255</default>
