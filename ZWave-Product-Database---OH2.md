@@ -122,7 +122,9 @@ A few comments on parameters and conventions -:
 * Configuration parameter names should have the parameter ID at the beginning of the label so it ties up with zwave documentation
 * Keep options short enough that they fit in the selection boxes UIs use. Add extended information into the parameter description
 
-Configuration parameters are defined as follows. Note that the ```groupName="configuration"``` is important. -:
+Configuration parameters are defined as follows. Configuration parameters must be named ```config_x``` where ```x``` is the configuration parameter number. The binding uses this convention to know how to send the update to the device.
+
+Note that the ```groupName="configuration"``` is important. -:
 ```xml
 			<parameter name="config_1" type="integer" groupName="configuration">
 				<label>1: Local protection</label>
@@ -139,7 +141,9 @@ Configuration parameters are defined as follows. Note that the ```groupName="con
 			</parameter>
 ```
 
-Association group definitions are defined as follows. Note that the ```groupName="association"``` is important. -:
+Association group definitions are defined as follows.
+Association groups must be named ```group_x``` where ```x``` is the association group number. The binding uses this convention to know how to send the update to the device.
+Note that the ```groupName="association"``` is important. -:
 ```xml
 			<parameter name="group_2" type="integer" multiple="true"
 				groupName="association">
