@@ -22,7 +22,7 @@ The version used in the filename should be the minimum version for this device t
 ## Label Conventions
 Labels should be kept short enough to fit within the space used by most UIs. HTML probably shouldn't be used for labels.
 
-Descriptions can be longer to provide detailed information on the device or the configuration options. HTML can be used by using the CDATA escape in the XML (eg ```<description><![CDATA[Universal <b>Dimmer</b> 500W]]></description>```). The first line should be short if using HTML to provide a brief description that can be displayed alongside the input. Longer data can be formatted using HTML and images can be inserted using the ```<img src="data:image/jpeg;base64 ... />``` convention.
+Descriptions can be longer to provide detailed information on the device or the configuration options. Markdown can be used, however to ensure formatting is maintained, the CDATA escape should be used in the XML for anything longer than short labels (eg ```<description><![CDATA[ markdown here ]]></description>```). The first line should be short if using markdown to provide a brief description that can be displayed alongside the input. Longer data can be formatted using markdown.
 
 Note that this may note be supported in all user interfaces.
 
@@ -171,266 +171,216 @@ Note that this isn't necessarily a correct configuration for this device and is 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <thing:thing-descriptions bindingId="zwave"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xmlns:thing="http://eclipse.org/smarthome/schemas/zwave-thing-description/v1.0.0"
-	xsi:schemaLocation="http://eclipse.org/smarthome/schemas/zwave-thing-description/v1.0.0 http://eclipse.org/smarthome/schemas/zwave-thing-description/v1.0.0">
-	<thing-type id="fibarosystem_fgd211_01_004">
-		<label>Fibaro System FGD211</label>
-		<description><![CDATA[Universal Dimmer 500W]]></description>
-		<channels>
-			<channel id="dimmer-0" typeId="dimmer">
-				<properties>
-					<property name="endpoint">0</property>
-                    <property name="commandClass">SWITCH_MULTILEVEL,BASIC</property>
-                    <property name="commandClass:restoreLastValue">true</property>
-                    <property name="commandClass:invertPercent">false</property>
-				</properties>
-			</channel>
-		</channels>
-		<properties>
-			<property name="vendor">Fibaro System</property>
-			<property name="model">FGD211</property>
-			<property name="manufacturerId">010F</property>
-			<property name="manufacturerRef">0100:*</property>
-			<property name="versionMin">1.4</property>
-			<property name="versionMax">1.8</property>
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:thing="http://eclipse.org/smarthome/schemas/zwave-thing-description/v1.0.0"
+    xsi:schemaLocation="http://eclipse.org/smarthome/schemas/zwave-thing-description/v1.0.0 http://eclipse.org/smarthome/schemas/zwave-thing-description/v1.0.0">
+    <thing-type id="fibarosystem_fgs221_00_000">
+        <label>Fibaro System FGS221</label>
+        <description>Double Relay Switch 2x1.5kW</description>
+        <channels>
+            <channel id="switch1" typeId="switch">
+                <label>Switch 1</label>
+                <properties>
+                    <property name="endpoint">1</property>
+                    <property name="commandClass">SWITCH_BINARY,BASIC</property>
+                </properties>
+            </channel>
+            <channel id="switch2" typeId="switch">
+                <label>Switch 2</label>
+                <properties>
+                    <property name="endpoint">2</property>
+                    <property name="commandClass">SWITCH_BINARY,BASIC</property>
+                </properties>
+            </channel>
+        </channels>
+        <properties>
+            <property name="vendor">Fibaro System</property>
+            <property name="model">FGS221</property>
+            <property name="manufacturerId">010F</property>
+            <property name="manufacturerRef">0200:0102,0200:0103,0200:0104,0200:0105,0200:0106,0200:0107,0200:0109,0200:100A,0200:300A</property>
             <property name="commandClass:ASSOCIATION:0:default">3</property>
-		</properties>
-		<config-description>
-			<parameter-group name="configuration">
-				<context>setup</context>
-				<label>Configuration Parameters</label>
-				<description></description>
-			</parameter-group>
-			<parameter-group name="association">
-				<context>link</context>
-				<label>Association Groups</label>
-				<description></description>
-			</parameter-group>
-			<parameter name="config_1" type="integer" groupName="configuration">
-				<label>1: Local protection</label>
-				<description><![CDATA[Enables/disables local entry. If activated module stops responding to S1 and S2 push buttons, SCENE ID and association commands will not be sent. Only exception is the B-button.]]></description>
-				<default>255</default>
-				<options>
-					<option value="0">No protection. Roller Shutter responds to push
-						buttons
-					</option>
-					<option value="2">Local protection active. Roller Shutter does
-						not respond to push buttons
-					</option>
-				</options>
-			</parameter>
-			<parameter name="config_2" type="integer" groupName="configuration">
-				<label>2: Radio protection</label>
-				<description><![CDATA[Enables/disables RF protection. If activated device stops responding to command frames. Configuration and polling still possible.]]></description>
-				<default>0</default>
-				<options>
-					<option value="0">No protection. Roller Shutter responds to
-						command frames.
-					</option>
-					<option value="1">RF Protection active. Roller Shutter does not
-						respond to the Z-Wave control frames.
-					</option>
-				</options>
-			</parameter>
-			<parameter name="config_3" type="integer" groupName="configuration">
-				<label>3: Reports type</label>
-				<description><![CDATA[Parameters value shoud be set to 1 if the module operates in Venetian Blind mode.]]></description>
-				<default>0</default>
-				<options>
-					<option value="0">Blind position reports sent to the main
-						controller using Z-Wave Command Class.
-					</option>
-					<option value="1">Blind position reports sent to the main
-						controller using Fibar Command Class.
-					</option>
-				</options>
-			</parameter>
-			<parameter name="config_10" type="integer" groupName="configuration">
-				<label>10: Roller Shutter operating modes</label>
-				<description><![CDATA[]]>
-				</description>
-				<default>1</default>
-				<options>
-					<option value="0">Roller Blind Mode, without positioning
-					</option>
-					<option value="1">Roller Blind Mode, with positioning</option>
-					<option value="2">Venetian Blind Mode, with positioning</option>
-					<option value="3">Gate Mode, without positioning</option>
-					<option value="4">Gate Mode, with positioning</option>
-				</options>
-			</parameter>
-			<parameter name="config_12" type="integer" groupName="configuration">
-				<label>12: Turning time/ delay time</label>
-				<description><![CDATA[In Venetian Blind mode (parameter 10 set to 2) the parameter determines time of full turn of the lamellas. In Gate Mode (parameter 10 set to 3 or 4) the parameter defines the delay time after which an open gate starts closing.
-Type    range]]></description>
-				<default>150</default>
-			</parameter>
-			<parameter name="config_13" type="integer" groupName="configuration">
-				<label>13: Lamellas positioning mode</label>
-				<description><![CDATA[Parameter influences the lamellas positioning in venetian blind mode (parameter 10 set to 2)]]></description>
-				<default>1</default>
-				<options>
-					<option value="0">Lamellas return to previously set position
-						only in case of the main controller operation.
-					</option>
-					<option value="1">Lamellas return to previously set position in
-						case of the main controller operation, momentary switch operation,
-						or when the limit switch is reached.
-					</option>
-					<option value="2">Lamellas return to previously set position in
-						case of the main controller operation, momentary switch operation,
-						when the limit switch is reached or after receiving a “STOP”
-						control frame (Switch Multilevel Stop).
-					</option>
-				</options>
-			</parameter>
-			<parameter name="config_14" type="integer" groupName="configuration">
-				<label>14: Switch type</label>
-				<description><![CDATA[parameter settings are relevant for Roller Blind Mode and Venetian Blind Mode (parameter 10 set to 0, 1, 2).]]></description>
-				<default>0</default>
-				<options>
-					<option value="0">Momentary switches</option>
-					<option value="1">Toggle switches</option>
-					<option value="2">Single, momentary switch.</option>
-				</options>
-			</parameter>
-			<parameter name="config_17" type="integer" groupName="configuration">
-				<label>17: Delay time after S2</label>
-				<description><![CDATA[In roller blind mode or venetian blind mode (parameter 10 set to 0, 1, 2) the parameter determines when the Roller Shutter relays are turned off after reaching a limit switch. In Gate Mode (parameter 10 set to 3 or 4) the parameter determines a time period after which a gate will start closing after a S2 contact has been disconnected.]]></description>
-				<default>10</default>
-			</parameter>
-			<parameter name="config_18" type="integer" groupName="configuration">
-				<label>18: Motor operation detection</label>
-				<description><![CDATA[Power threshold to be interpreted as reaching a limit switch.]]></description>
-				<default>10</default>
-			</parameter>
-			<parameter name="config_22" type="integer" groupName="configuration">
-				<label>22: Motor operation time</label>
-				<description><![CDATA[Time period for the motor to continue operation.]]></description>
-				<default>10</default>
-			</parameter>
-			<parameter name="config_29" type="integer" groupName="configuration">
-				<label>29: Forced Roller Shutter calibration</label>
-				<description><![CDATA[Seting the parameter to 1 Roller Shutter enters the calibration mode. Parameter is only only relevant if a Roller Shutter is set to work in positioning mode (parameter 10 set to 1, 2 or 4).]]></description>
-				<default>0</default>
-				<options>
-					<option value="0">Deactivated</option>
-					<option value="1">Start calibration process</option>
-				</options>
-			</parameter>
-			<parameter name="config_30" type="integer" groupName="configuration">
-				<label>30: Response to General Alarm</label>
-				<description><![CDATA[]]>
-				</description>
-				<default>2</default>
-				<options>
-					<option value="0">No response to alarm frames</option>
-					<option value="1">Open Blind</option>
-					<option value="2">Close Blind</option>
-				</options>
-			</parameter>
-			<parameter name="config_31" type="integer" groupName="configuration">
-				<label>31: Response to Water Flood Alarm</label>
-				<description><![CDATA[]]>
-				</description>
-				<default>0</default>
-				<options>
-					<option value="0">No response to alarm frames</option>
-					<option value="1">Open Blind</option>
-					<option value="2">Close Blind</option>
-				</options>
-			</parameter>
-			<parameter name="config_32" type="integer" groupName="configuration">
-				<label>32: Response to Smoke, CO, CO2 Alarm</label>
-				<description><![CDATA[]]>
-				</description>
-				<default>3</default>
-				<options>
-					<option value="0">No response to alarm frames</option>
-					<option value="1">Open Blind</option>
-					<option value="2">Close Blind</option>
-				</options>
-			</parameter>
-			<parameter name="config_33" type="integer" groupName="configuration">
-				<label>33: Response to Temperature Alarm</label>
-				<description><![CDATA[]]>
-				</description>
-				<default>1</default>
-				<options>
-					<option value="0">No response to alarm frames</option>
-					<option value="1">Open Blind</option>
-					<option value="2">Close Blind</option>
-				</options>
-			</parameter>
-			<parameter name="config_35" type="integer" groupName="configuration">
-				<label>35: Managing lamellas in response to alarm</label>
-				<description><![CDATA[In Venetian Blind Mode (parameter 10 set to 2), the parameter determines how the lamellas will react upon alarm detection.]]></description>
-				<default>1</default>
-				<options>
-					<option value="0">Do not change lamellas position</option>
-					<option value="1">Set lamellas to their extreme position
-					</option>
-				</options>
-			</parameter>
-			<parameter name="config_40" type="integer" min="0" max="100"
-				groupName="configuration">
-				<label>40: Power reports</label>
-				<description><![CDATA[Power level change that will result in new power value report being sent. value is a percentage of the previous report.]]></description>
-				<default>10</default>
-			</parameter>
-			<parameter name="config_42" type="integer" min="-32767"
-				max="32767" groupName="configuration">
-				<label>42: Periodic power or energy reports</label>
-				<description><![CDATA[Time to the next report. Value of 0 means the reports are turned off.]]></description>
-				<default>3600</default>
-			</parameter>
-			<parameter name="config_43" type="integer" min="-126" max="127"
-				groupName="configuration">
-				<label>43: Energy reports</label>
-				<description><![CDATA[Energy level change which will result in new energy value report being sent. Value of 0 means the reports are turned off.]]></description>
-				<default>10</default>
-			</parameter>
-			<parameter name="config_44" type="integer" groupName="configuration">
-				<label>44: Self-measurement</label>
-				<description><![CDATA[Enables/disables to include the power and energy used by itself in reports to main controller.]]></description>
-				<default>0</default>
-				<options>
-					<option value="0">Disabled</option>
-					<option value="1">Activated</option>
-				</options>
-			</parameter>
-			<parameter name="config_50" type="integer" groupName="configuration">
-				<label>50: Scenes/ Associations activation</label>
-				<description><![CDATA[Parameter determines whether scenes or associations are activated by the switch keys.]]></description>
-				<default>0</default>
-				<options>
-					<option value="0">Associations Active</option>
-					<option value="1">Scenes Active</option>
-				</options>
-			</parameter>
-			<parameter name="group_1" type="integer" multiple="true"
-				groupName="association">
-				<label>Momentary click</label>
-				<description><![CDATA[Triggered through a momentary switch click or a toggle switch position change]]></description>
-				<multipleLimit>16</multipleLimit>
-			</parameter>
-			<parameter name="group_2" type="integer" multiple="true"
-				groupName="association">
-				<label>Momentary hold</label>
-				<description><![CDATA[Triggered through a momentary switch hold]]></description>
-				<multipleLimit>16</multipleLimit>
-			</parameter>
-			<parameter name="group_3" type="integer" groupName="association">
-				<label>Controller Updates</label>
-			</parameter>
-		</config-description>
-	</thing-type>
-	<channel-type id="dimmer">
-		<item-type>Dimmer</item-type>
-		<label>Dimmer</label>
-		<description>Set the light level</description>
-		<category>Light</category>
-	</channel-type>
+        </properties>
+        <config-description>
+            <parameter-group name="configuration">
+                <context>setup</context>
+                <label>Configuration Parameters</label>
+                <description></description>
+            </parameter-group>
+            <parameter-group name="association">
+                <context>link</context>
+                <label>Association Groups</label>
+                <description></description>
+            </parameter-group>
+            <parameter name="config_1_1" type="integer" groupName="configuration">
+                <label>1: Enable/Disable ALL ON/OFF</label>
+                <description><![CDATA[Activate/Deactive ALL ON/OFF]]></description>
+                <default>255</default>
+                <options>
+                    <option value="0">ALL ON disabled / ALL OFF disabled</option>
+                    <option value="1">ALL ON disabled / ALL OFF active</option>
+                    <option value="2">ALL ON active / ALL OFF disabled</option>
+                    <option value="-1">ALL ON active / ALL OFF active</option>
+                </options>
+            </parameter>
+            <parameter name="config_3_1" type="integer" groupName="configuration">
+                <label>3: Enable/Disable OFF-delay</label>
+                <description><![CDATA[Activate/Deactivate Automatic turning off relay after set time]]></description>
+                <default>0</default>
+                <options>
+                    <option value="0">Auto OFF disabled for both relays</option>
+                    <option value="1">Auto OFF active only for relay 1</option>
+                </options>
+            </parameter>
+            <parameter name="config_4_1" type="integer" groupName="configuration">
+                <label>4: Relay 1: OFF-delay time (10ms steps)</label>
+                <description><![CDATA[Automatic turning off relay 1 after set time, in 10ms increments (default: 200ms)]]></description>
+                <default>20</default>
+            </parameter>
+            <parameter name="config_6_1" type="integer" groupName="configuration">
+                <label>6: Separation of association sending (key 1)</label>
+                <description><![CDATA[Activate/Deactivate association sending for group
+                1 - Also see param #16]]></description>
+                <default>0</default>
+                <options>
+                    <option value="0">Map status to all devices in group 1</option>
+                    <option value="1">Map OFF status to all devices in group 1,
+                        Double click on key 1 will send ON to all devices in group 1, all
+                        dimmers set to prev.value</option>
+                    <option value="2">Map OFF status to all devices in group 1,
+                        Double click on key 1 will send ON to all devices in group 1, all
+                        dimmers set to 100%</option>
+                </options>
+            </parameter>
+            <parameter name="config_13_1" type="integer" groupName="configuration">
+                <label>13: Inputs behaviour</label>
+                <description><![CDATA[In case of bi-stable switches, define their behaviour (toggle
+                or follow)]]></description>
+                <default>0</default>
+                <options>
+                    <option value="0">Toggle</option>
+                    <option value="1">Follow switch contact (closed=ON, open=OFF)</option>
+                </options>
+            </parameter>
+            <parameter name="config_14_1" type="integer" groupName="configuration">
+                <label>14: Inputs Button/Switch configuration</label>
+                <description><![CDATA[Binary inputs type configuration]]></description>
+                <default>1</default>
+                <options>
+                    <option value="0">Mono-stable input (button)</option>
+                    <option value="1">Bi-stable input (switch)</option>
+                </options>
+            </parameter>
+            <parameter name="config_15_1" type="integer" groupName="configuration">
+                <label>15: Dimmer/Roller shutter control</label>
+                <description><![CDATA[Enable/Disable operation of dimmer or roller shutter devices
+                associated to group 1.
+                Available only when using mono-stable inputs (buttons) - Hold button 1 or
+                double-tap for operation]]></description>
+                <default>0</default>
+                <options>
+                    <option value="0">Disable Dimmer/Roller shutter control</option>
+                    <option value="1">Enable Dimmer/Roller shutter control</option>
+                </options>
+            </parameter>
+            <parameter name="config_16_1" type="integer" groupName="configuration">
+                <label>16: Saving state before power failure</label>
+                <description><![CDATA[Saving state before power failure]]></description>
+                <default>1</default>
+                <options>
+                    <option value="0">State NOT saved at power failure, all outputs
+                        are set to OFF upon power restore</option>
+                    <option value="1">State saved at power failure, all outputs are
+                        set to previous state upon power restore</option>
+                </options>
+            </parameter>
+            <parameter name="config_30_1" type="integer" groupName="configuration">
+                <label>30: Relay 1: Response to General Alarm</label>
+                <description><![CDATA[]]>
+                </description>
+                <default>3</default>
+                <options>
+                    <option value="0">DEACTIVATION - no response to alarm frames</option>
+                    <option value="1">ALARM RELAY ON - relay will turn ON upon
+                        receipt of alarm frame</option>
+                    <option value="2">ALARM RELAY OFF - relay will turn OFF upon
+                        receipt of alarm frame</option>
+                    <option value="3">ALARM FLASHING - relay will turn ON and OFF
+                        periodically (see param.39)</option>
+                </options>
+            </parameter>
+            <parameter name="config_31_1" type="integer" groupName="configuration">
+                <label>31: Relay 1: Response to Water Flood Alarm</label>
+                <description><![CDATA[]]>
+                </description>
+                <default>2</default>
+                <options>
+                    <option value="0">DEACTIVATION - no response to alarm frames</option>
+                    <option value="1">ALARM RELAY ON - relay will turn ON upon
+                        receipt of alarm frame</option>
+                    <option value="2">ALARM RELAY OFF - relay will turn OFF upon
+                        receipt of alarm frame</option>
+                    <option value="3">ALARM FLASHING - relay will turn ON and OFF
+                        periodically (see param.39)</option>
+                </options>
+            </parameter>
+            <parameter name="config_32_1" type="integer" groupName="configuration">
+                <label>32: Relay 1: Response to Smoke, CO, CO2 Alarm</label>
+                <description><![CDATA[]]>
+                </description>
+                <default>3</default>
+                <options>
+                    <option value="0">DEACTIVATION - no response to alarm frames</option>
+                    <option value="1">ALARM RELAY ON - relay will turn ON upon
+                        receipt of alarm frame</option>
+                    <option value="2">ALARM RELAY OFF - relay will turn OFF upon
+                        receipt of alarm frame</option>
+                    <option value="3">ALARM FLASHING - relay will turn ON and OFF
+                        periodically (see param.39)</option>
+                </options>
+            </parameter>
+            <parameter name="config_33_1" type="integer" groupName="configuration">
+                <label>33: Relay 1: Response to Temperature Alarm</label>
+                <description><![CDATA[]]>
+                </description>
+                <default>1</default>
+                <options>
+                    <option value="0">DEACTIVATION - no response to alarm frames</option>
+                    <option value="1">ALARM RELAY ON - relay will turn ON upon
+                        receipt of alarm frame</option>
+                    <option value="2">ALARM RELAY OFF - relay will turn OFF upon
+                        receipt of alarm frame</option>
+                    <option value="3">ALARM FLASHING - relay will turn ON and OFF
+                        periodically (see param.39)</option>
+                </options>
+            </parameter>
+            <parameter name="config_39_2" type="integer" groupName="configuration">
+                <label>39: ALARM FLASHING alarm time</label>
+                <description><![CDATA[Amount of time (ms) the device keeps on flashing after receipt of Alarm Frame]]></description>
+                <default>600</default>
+            </parameter>
+            <parameter name="group_1" type="integer" multiple="true"
+                groupName="association">
+                <label>Switch 1</label>
+                <description><![CDATA[***Add description here***]]></description>
+                <multipleLimit>16</multipleLimit>
+            </parameter>
+            <parameter name="group_2" type="integer" multiple="true"
+                groupName="association">
+                <label>Switch 2</label>
+                <description><![CDATA[***Add description here***]]></description>
+                <multipleLimit>16</multipleLimit>
+            </parameter>
+            <parameter name="group_3" type="integer" groupName="association">
+                <label>Controller Updates</label>
+                <description><![CDATA[***Add description here***]]></description>
+            </parameter>
+        </config-description>
+    </thing-type>
+    <channel-type id="switch">
+        <item-type>Switch</item-type>
+        <label>Switch</label>
+        <description>Switch the light on and off</description>
+        <category>Light</category>
+    </channel-type>
 </thing:thing-descriptions>
 ```
