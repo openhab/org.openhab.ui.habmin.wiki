@@ -73,8 +73,7 @@ Channels are defined as follows.
 
 | Property Name | Description |
 |---------------|-------------|
-| endpoint      |  |
-| commandClass  | Defines the applicable ZWave command classes for this channel. It should be noted that multiple command classes can be defined if necessary, in which case they should be separated by a comma.<br><br>Note that the order is important because the binding will use the first named class for sending any command. In the above example ```SWITCH_MULTILEVEL,BASIC``` means that messages from both the ```SWITCH_MULTILEVEL``` and ```BASIC``` command classes will be used to set the state, but when sending commands to the device, the ```SWITCH_MULTILEVEL``` class will be used.|
+| commandClass  | Defines the applicable ZWave command endpoint and command classes for this channel. If the endpoint is using a multi-endpoint association, then the endpoint should be at the beginning of the declaration, followed by a collon - ie ```1:```. It should be noted that multiple command classes can be defined if necessary, in which case they should be separated by a comma.<br><br>Note that the order is important because the binding will use the first named class for sending any command. In the above example ```SWITCH_MULTILEVEL,BASIC``` means that messages from both the ```SWITCH_MULTILEVEL``` and ```BASIC``` command classes will be used to set the state, but when sending commands to the device, the ```SWITCH_MULTILEVEL``` class will be used.|
 | commandClass:arg | Defines an argument to be passed into the command class converter when converting data from the ZWave format to the ESH format. Arguments specific to each command class are defined below. The following arguments are defined for all (or most!) command classed.<br><br>```getSupported```: true or false - defaults to true. Used to stop polling for devices that do not respond when polling a specific command class. |
 
 
@@ -181,15 +180,13 @@ Note that this isn't necessarily a correct configuration for this device and is 
             <channel id="switch1" typeId="switch">
                 <label>Switch 1</label>
                 <properties>
-                    <property name="endpoint">1</property>
-                    <property name="commandClass">SWITCH_BINARY,BASIC</property>
+                    <property name="commandClass">1:SWITCH_BINARY,BASIC</property>
                 </properties>
             </channel>
             <channel id="switch2" typeId="switch">
                 <label>Switch 2</label>
                 <properties>
-                    <property name="endpoint">2</property>
-                    <property name="commandClass">SWITCH_BINARY,BASIC</property>
+                    <property name="commandClass">2:SWITCH_BINARY,BASIC</property>
                 </properties>
             </channel>
         </channels>
