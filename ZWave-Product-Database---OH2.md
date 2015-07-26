@@ -14,12 +14,13 @@ I have created a simple converter to convert much of the OpenHAB1 database over 
 # Database Structure
 The database uses the standard ESH format for defining things - this document describes the *customisation* employed within the ZWave binding to define ZWave devices, and how HABmin will display descriptions etc.
 
-The filename for things should follow the following conventions to ensure uniformity - ```manufacturer_model_versionMaj_versionMin.xml```. eg ```fibaro_fgd211_01_004.xml```. The version number contains two parts - the major and minor parts. The major part is specified as two numbers, and the minor part as three numbers - so version 1.4 will be specified as 01_004 as in the above example.
+The filename, and the UID, for things should follow the following conventions to ensure uniformity - ```manufacturer_model_versionMaj_versionMin.xml```. eg ```fibarosystem_fgd211_01_004.xml```. The version number contains two parts - the major and minor parts. The major part is specified as two numbers, and the minor part as three numbers - so version 1.4 will be specified as 01_004 as in the above example.
 
 The version used in the filename should be the minimum version for this device type. So, for example Fibaro often provide the same configuration for versions 1.4 to 1.8, so we would use 01_004 (version 1.4) for the filename.
 
 
 ## Label Conventions
+***note that this may change***
 Labels should be kept short enough to fit within the space used by most UIs. HTML probably shouldn't be used for labels.
 
 Descriptions can be longer to provide detailed information on the device or the configuration options. Markdown can be used, however to ensure formatting is maintained, the CDATA escape should be used in the XML for anything longer than short labels (eg ```<description><![CDATA[ markdown here ]]></description>```). The first line should be short if using markdown to provide a brief description that can be displayed alongside the input. Longer data can be formatted using markdown.
