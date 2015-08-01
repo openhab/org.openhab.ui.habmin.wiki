@@ -9,8 +9,8 @@
 * [[Android|Android Installation]]
 
 ### Dashboard Menu
-* [[Dashboard|Dashboard Overview]]
 * [[Charting]]
+* [[Dashboard|Dashboard Overview]]
 
 ### Automation
 * [[Graphical Rule Designer]]
