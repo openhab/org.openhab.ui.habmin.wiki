@@ -128,6 +128,7 @@ The last group ```tools``` is used to add any configuration parameters that need
 
 A few comments on parameters and conventions -:
 * Defaults should be usable defaults - not just what the manufacturer sets!
+* Don't use negative numbers. Many manufacturers will show a value of -1 for some default - this is actually incorrect as the zwave standard uses unsigned values. If you have a value of -1, convert it to it's unsigned equivalent (255 when size is 1, 65535 with size is 2 etc...).
 * Configuration parameter names should have the parameter ID at the beginning of the label so it ties up with zwave documentation
 * Keep option labels short enough that they fit in the selection boxes UIs use. Add extended information on each option into the parameter description
 
