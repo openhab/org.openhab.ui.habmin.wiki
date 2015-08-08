@@ -20,12 +20,13 @@ The version used in the filename should be the minimum version for this device t
 
 
 ## Label Conventions
-***note that this may change***
 Labels should be kept short enough to fit within the space used by most UIs. HTML probably shouldn't be used for labels.
 
-Descriptions can be longer to provide detailed information on the device or the configuration options. Markdown can be used, however to ensure formatting is maintained, the CDATA escape should be used in the XML for anything longer than short labels (eg ```<description><![CDATA[ markdown here ]]></description>```). The first line should be short if using markdown to provide a brief description that can be displayed alongside the input. Longer data can be formatted using markdown.
+The label and descriptions for things, channels and config descriptions should follow the following format. The label should be short so that for most UIs it does not spread across multiple lines. The description can contain longer text to describe the thing in more detail. Limited use of HTML tags is permitted to enhance the description - if a long description is provided, the first line should be kept short, and a line break (```<br>```) placed at the end of the line to allow UIs to display a short description in limited space.
 
-Note that this may note be supported in all user interfaces.
+Configuration options should be kept short so that they are displayable in a single line in most UIs. If you want to provide a longer description of the options provided by a particular parameter, then this should be placed into the ```<description>``` of the parameter to keep the option label short. The description can include limited HTML to enhance the display of this information.
+
+The following HTML tags are allowed -: ```<b>, <br>, <em>, <h1>, <h2>, <h3>, <h4>, <h5>, <h6>, <i>, <p>, <small>, <strong>, <sub>, <sup>, <ul>, <ol>, <li>```. These must be inside the XML escape sequence - eg - ```<description><![CDATA[ HTML marked up text here ]]></description>```.
 
 The two images below show the same configuration description information displayed in HABmin. The first image is the compressed version that is displayed under the input entry, and the second is the extended description that is displayed in a separate dialog box when you click on the ellipsis at the end of the short description.
 
@@ -64,18 +65,28 @@ Channels provide the interfaces into the ZWave devices functionality. They allow
 
 Channels are defined as follows.
 
-```java
+```xml
 <properties>
-<property name="endpoint">0</property>
-<property name="commandClass">SWITCH_MULTILEVEL,BASIC</property>
-<property name="commandClass:restoreLastValue">true</property>
+    <property name="binding:*:HSBType">COLOR;colorHue=true</property>
+    <property name="binding:*:PercentType">SWITCH_MULTILEVEL,BASIC</property>
+    <property name="binding:Command:OnOffType">SWITCH_MULTILEVEL</property>
 </properties>
 ```
 
-| Property Name | Description |
-|---------------|-------------|
-| commandClass  | Defines the applicable ZWave command endpoint and command classes for this channel. If the endpoint is using a multi-endpoint association, then the endpoint should be at the beginning of the declaration, followed by a collon - ie ```1:```. It should be noted that multiple command classes can be defined if necessary, in which case they should be separated by a comma.<br><br>Note that the order is important because the binding will use the first named class for sending any command. In the above example ```SWITCH_MULTILEVEL,BASIC``` means that messages from both the ```SWITCH_MULTILEVEL``` and ```BASIC``` command classes will be used to set the state, but when sending commands to the device, the ```SWITCH_MULTILEVEL``` class will be used.|
-| commandClass:arg | Defines an argument to be passed into the command class converter when converting data from the ZWave format to the ESH format. Arguments specific to each command class are defined below. The following arguments are defined for all (or most!) command classed.<br><br>```getSupported```: true or false - defaults to true. Used to stop polling for devices that do not respond when polling a specific command class. |
+or
+
+```xml
+<properties>
+    <property name="binding:*:OnOffType">SWITCH_BINARY:1,BASIC:1</property>
+</properties>
+```
+
+The binding string is made up of the following parts -:
+
+```name="binding:<<binding type>>:<<data type>>"``` : This sets the type of binding. The ```binding``` part is required, followed by the colon. The ```<<binding type>>>``` can be ```*```, ```State``` or ```Command```. This allows the selection of what command class will be used to send commands depending on the incoming data type from ESH. Using a ```*``` selects this binding for both commands and state readback - ```State``` or ```Command``` will just be used for one direction.  The ```<<data type>>``` sets the ESH data type that is linked to this binding string.
+
+The text in the property is made up of a list of command classes, and options. Multiple command classes can be defined if necessary, in which case they should be separated by a comma.<br><br>Note that the order is important because the binding will use the first named class for sending any command if multiple classes are defined for a ```Command``` binding. In the above example ```SWITCH_BINARY:1,BASIC:1``` means that messages from both the ```SWITCH_BINARY``` and ```BASIC``` command classes will be used to set the state using endpoint 1, but when sending commands to the device, the ```SWITCH_MULTILEVEL``` class will be used.
+Options specific to each command class can follow the command class definition, separated by a semi colon (as in the first example above). The following options are defined for all (or most!) command classed.<br><br>```getSupported```: true or false - defaults to true. Used to stop polling for devices that do not respond when polling a specific command class.
 
 
 ### Command Classes
@@ -86,6 +97,7 @@ The following table defines the command classes supported within the binding tha
 |---------------|-------------|
 | ALARM         |  Options:<br>```alarmType```  |
 | BASIC         | Provides basic SET and GET of the default node value   |
+| COLOR         | Sets the color of an RGB light<br><br>Options:<br>```colorHue```: if set to true, only the hue part of the HSB will be used. |
 | CONFIGURATION |     |
 | METER         | Used to get measurements from a node.<br><br>Options:<br>```meterCanReset``` (default: false)<br>```meterType```: Sets the meter type<br>```meterScale```: Sets allowable scales. Separate multiple scales using a comma<br><br>Meter Types:<br>```ELECTRIC```: Electricity<br>```GAS```: Gas<br>```WATER```<br><br>Meter Scales:<br>```E_KWh```: Electricity watt hours<br>```E_KVAh```: Electricity kilowatt hours<br>```E_W```: Electricity Watts<br>```E_V```: Electricity Volts<br>```E_A```: Electricity Amps<br>```E_Pulses```: Electricity pulse counter<br>```E_Power_Factor```: Electricity power factor<br>```G_Cubic_Meters```: Gas use in cubic meters<br>```G_Cubic_Feet```: Gas use in cubic feet<br>```G_Pulses```: Gas pulse counter<br>```W_Cubic_Meters```: Water use in cubic meters<br>```W_Cubic_Feet```: Water use in cubic feet<br>```W_Gallons```: Water use in Gallons<br>```W_Pulses```: Water pulse counter   |
 | SENSOR_ALARM |  Options:<br>```alarmType```  |
@@ -169,6 +181,8 @@ Note that the ```groupName="association"``` is important. -:
 
 Note that this isn't necessarily a correct configuration for this device and is provided as an example so some additional configuration may have been added as an example.
 
+
+*** needs updating ***
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <thing:thing-descriptions bindingId="zwave"
