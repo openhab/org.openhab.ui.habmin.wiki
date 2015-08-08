@@ -88,6 +88,20 @@ The binding string is made up of the following parts -:
 The text in the property is made up of a list of command classes, and options. Multiple command classes can be defined if necessary, in which case they should be separated by a comma.<br><br>Note that the order is important because the binding will use the first named class for sending any command if multiple classes are defined for a ```Command``` binding. In the above example ```SWITCH_BINARY:1,BASIC:1``` means that messages from both the ```SWITCH_BINARY``` and ```BASIC``` command classes will be used to set the state using endpoint 1, but when sending commands to the device, the ```SWITCH_MULTILEVEL``` class will be used.
 Options specific to each command class can follow the command class definition, separated by a semi colon (as in the first example above). The following options are defined for all (or most!) command classed.<br><br>```getSupported```: true or false - defaults to true. Used to stop polling for devices that do not respond when polling a specific command class.
 
+The following channel types are defined for use in the ZWave binding
+
+| Channel | Description |
+|---------------|-------------|
+| color         | Color channel |
+| brightness    | Used for dimmer |
+| color_temperature |    |
+| switch       |     |
+| door         |     |
+| temperature  |     |
+| motion       |     |
+| smoke        |     |
+
+To keep things as standard as possible, the channel names should be the channel type, followed by a number (eg color-1, switch-1, switch-2).
 
 ### Command Classes
 
