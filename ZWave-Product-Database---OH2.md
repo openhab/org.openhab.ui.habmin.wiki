@@ -111,7 +111,7 @@ The following table defines the command classes supported within the binding tha
 |---------------|-------------|
 | ALARM         |  Options:<br>```alarmType```  |
 | BASIC         | Provides basic SET and GET of the default node value   |
-| COLOR         | Sets the color of an RGB light<br><br>Options:<br>```colorHue```: if set to true, only the hue part of the HSB will be used. |
+| COLOR         | Sets the color of an RGB light<br><br>Options:<br>```colorMode```: if set to ```RGB```, only the hue part of the HSB will be used. If set to ```COLD_WHITE```, or ```WARM_WHITE``` only these color channels will be sent (a PercentType is expected). ```DIFF_WHITE``` will use warm and cold white channels to adjust the color temperature. |
 | CONFIGURATION |     |
 | METER         | Used to get measurements from a node.<br><br>Options:<br>```meterCanReset``` (default: false)<br>```meterType```: Sets the meter type<br>```meterScale```: Sets allowable scales. Separate multiple scales using a comma<br><br>Meter Types:<br>```ELECTRIC```: Electricity<br>```GAS```: Gas<br>```WATER```<br><br>Meter Scales:<br>```E_KWh```: Electricity watt hours<br>```E_KVAh```: Electricity kilowatt hours<br>```E_W```: Electricity Watts<br>```E_V```: Electricity Volts<br>```E_A```: Electricity Amps<br>```E_Pulses```: Electricity pulse counter<br>```E_Power_Factor```: Electricity power factor<br>```G_Cubic_Meters```: Gas use in cubic meters<br>```G_Cubic_Feet```: Gas use in cubic feet<br>```G_Pulses```: Gas pulse counter<br>```W_Cubic_Meters```: Water use in cubic meters<br>```W_Cubic_Feet```: Water use in cubic feet<br>```W_Gallons```: Water use in Gallons<br>```W_Pulses```: Water pulse counter   |
 | SENSOR_ALARM |  Options:<br>```alarmType```  |
