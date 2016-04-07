@@ -1,5 +1,5 @@
-### OpenHAB-2
-For openHAB-2, download the _org.openhab.ui.habmin_ JAR file from either the
+### HABmin2 installation for OpenHAB 2
+For OpenHAB-2, download the _org.openhab.ui.habmin_ JAR file from either the
 [releases folder](https://github.com/cdjackson/HABmin2/releases) or you can use the latest snapshot in the
 the [working folder](https://github.com/cdjackson/HABmin2/tree/master/output) and place it in the ```addons``` folder.
 
