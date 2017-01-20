@@ -1,3 +1,5 @@
+Note: outdated information, see http://docs.openhab.org/index.html for installation of GUI's in openHAB2
+
 ### HABmin2 installation for OpenHAB 2
 For OpenHAB-2, download the _org.openhab.ui.habmin_ JAR file from either the
 [releases folder](https://github.com/cdjackson/HABmin2/releases) or you can use the latest snapshot in the
